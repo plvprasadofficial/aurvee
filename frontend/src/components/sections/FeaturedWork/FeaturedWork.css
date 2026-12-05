@@ -1,0 +1,122 @@
+.featured-work-section {
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+.featured-work-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.portfolio-filters-container {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1rem;
+}
+
+.portfolio-filters-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0.25rem;
+}
+
+.portfolio-filters-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.15rem;
+  background: rgba(35, 35, 33, 0.03);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 0;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+.filter-btn-active {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: #FFFFFF;
+}
+
+.featured-work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.featured-work-grid > *:nth-child(6n + 1),
+.featured-work-grid > *:nth-child(6n + 4) {
+  grid-column: span 7;
+}
+
+.featured-work-grid > *:nth-child(6n + 2),
+.featured-work-grid > *:nth-child(6n + 3),
+.featured-work-grid > *:nth-child(6n + 5),
+.featured-work-grid > *:nth-child(6n + 6) {
+  grid-column: span 5;
+}
+
+/* Modal inside styling */
+.video-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modal-video-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  outline: none;
+}
+
+.modal-video-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.modal-video-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .featured-work-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .featured-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .featured-work-grid > * {
+    grid-column: span 1 !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .featured-work-grid {
+    grid-template-columns: 1fr;
+  }
+}

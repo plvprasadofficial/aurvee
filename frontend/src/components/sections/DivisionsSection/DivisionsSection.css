@@ -1,0 +1,9 @@
+.divisions-section {
+  position: relative;
+}
+
+.divisions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}

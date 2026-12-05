@@ -1,0 +1,123 @@
+/* Logo Opening Desk Overlay */
+.logo-intro-curtain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  background-color: var(--bg-primary); /* #F5F1EE warm ivory from client logo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
+  will-change: opacity;
+}
+
+.logo-intro-curtain.curtain-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle analog film grain matching the brand editorial tone */
+.logo-intro-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(#111111 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Logo Animation Stage */
+.logo-intro-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(78vw, 480px);
+  max-width: 480px;
+  aspect-ratio: 1 / 1;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.logo-intro-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Fallback image sits beneath video */
+.logo-intro-static-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Subtle luxury skip button in bottom corner */
+.logo-intro-skip-button {
+  position: absolute;
+  bottom: 2.25rem;
+  right: 2.5rem;
+  z-index: 10;
+  background: transparent;
+  border: 1px solid rgba(17, 17, 17, 0.15);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.logo-intro-skip-button:hover {
+  background: rgba(17, 17, 17, 0.06);
+  border-color: rgba(17, 17, 17, 0.35);
+  transform: translateY(-1px);
+}
+
+.logo-intro-skip-button .skip-arrow {
+  font-size: 0.85rem;
+  transition: transform var(--transition-fast);
+}
+
+.logo-intro-skip-button:hover .skip-arrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  .logo-intro-stage {
+    width: min(88vw, 360px);
+  }
+  .logo-intro-skip-button {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro-curtain {
+    display: none;
+  }
+}

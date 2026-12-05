@@ -1,0 +1,184 @@
+.talent-card {
+  display: block;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.talent-card-private { display: block; min-height: 0; border: 1px solid var(--border-subtle); background: var(--bg-card); text-decoration: none; }
+.talent-card-private > span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 .9rem; padding: .7rem 0 .85rem; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+
+.talent-card-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg-secondary);
+}
+
+.talent-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.72) contrast(1.04);
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1), filter 500ms ease;
+}
+
+.talent-card-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(0.55rem, 1.2vw, 1rem);
+  color: #fff;
+  opacity: 0;
+  background: rgb(0 0 0 / 12%);
+  transition: opacity 260ms ease;
+}
+
+.talent-card-hover-details {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  padding: clamp(0.7rem, 1.25vw, 1rem);
+  background: rgb(17 17 17 / 88%);
+  transform: translateY(0.65rem);
+  transition: transform 260ms ease;
+}
+
+.talent-card-hover-category,
+.talent-card-view-profile {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.talent-card-hover-category {
+  color: rgb(255 255 255 / 72%);
+}
+
+.talent-card-hover-details strong {
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.talent-card-hover-details > span:not(.talent-card-hover-category) {
+  color: rgb(255 255 255 / 82%);
+  font-size: 0.75rem;
+}
+
+.talent-card-hover-measurements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.65rem;
+  margin: 0.2rem 0;
+}
+
+.talent-card-hover-measurements > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+  border-bottom: 1px solid rgb(255 255 255 / 22%);
+  padding-bottom: 0.2rem;
+}
+
+.talent-card-hover-measurements dt,
+.talent-card-hover-measurements dd {
+  font-size: 0.58rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.talent-card-hover-measurements dt {
+  color: rgb(255 255 255 / 66%);
+  letter-spacing: 0.08em;
+}
+
+.talent-card-hover-measurements dd {
+  margin: 0;
+  text-align: right;
+}
+
+.talent-card-view-profile {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgb(255 255 255 / 42%);
+  color: #fff;
+}
+
+.talent-card:hover .talent-card-image,
+.talent-card:focus-visible .talent-card-image {
+  transform: scale(1.035);
+  filter: grayscale(0.15) contrast(1.02);
+}
+
+.talent-card:hover .talent-card-hover,
+.talent-card:focus-visible .talent-card-hover {
+  opacity: 1;
+}
+
+.talent-card:hover .talent-card-hover-details,
+.talent-card:focus-visible .talent-card-hover-details {
+  transform: translateY(0);
+}
+
+.talent-card:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+.talent-card-caption {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem 0.1rem 0.9rem;
+}
+
+.talent-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.talent-card-name {
+  font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+  font-weight: var(--weight-title);
+  letter-spacing: -0.025em;
+}
+
+.talent-card-meta {
+  color: var(--text-secondary);
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.talent-card-category,
+.talent-card-measurements {
+  color: var(--text-muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+}
+
+@media (hover: none) {
+  .talent-card-hover { display: none; }
+}
+
+@media (max-width: 600px) {
+  .talent-card-category {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talent-card-image,
+  .talent-card-hover,
+  .talent-card-hover-details {
+    transition-duration: 0.01ms;
+  }
+}

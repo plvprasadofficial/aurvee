@@ -1,0 +1,15 @@
+.login-dialog { padding: .2rem .1rem .15rem; }
+.login-dialog-brand { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.4rem; color: var(--text-muted); font-size: .62rem; letter-spacing: .16em; }
+.login-dialog-mark { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgb(172 137 95 / 45%); border-radius: 50%; color: var(--accent-gold); background: rgb(172 137 95 / 8%); }
+.login-dialog-heading { margin: 0 0 .45rem; color: var(--text-primary); font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 500; letter-spacing: -.045em; }
+.login-dialog-intro { color: var(--text-secondary); margin: 0 0 1.35rem; font-size: .88rem; line-height: 1.65; }
+.login-dialog-form { display: grid; gap: 1rem; }
+.login-dialog-form label { display: grid; gap: .5rem; color: var(--text-secondary); font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.login-dialog-form input { width: 100%; min-height: 48px; padding: .8rem .9rem; border: 1px solid var(--border-medium); background: var(--bg-primary); color: var(--text-primary); font-size: .92rem; letter-spacing: normal; text-transform: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.login-dialog-form input:focus { outline: 0; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgb(172 137 95 / 14%); }
+.login-dialog-form .account-primary-button { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .3rem; }
+.login-dialog-form .account-primary-button:disabled { opacity: .65; cursor: wait; }
+.login-dialog-error { color: #b42318 !important; margin: 0 !important; font-size: .8rem; }
+.login-dialog-support, .password-change-note { margin: 1.2rem 0 0 !important; padding-top: 1rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted) !important; font-size: .76rem; }
+.login-dialog-support a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--accent-gold); text-underline-offset: 3px; }
+.password-change-dialog .login-dialog-mark { margin-bottom: 1rem; }

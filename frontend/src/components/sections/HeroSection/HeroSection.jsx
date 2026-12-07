@@ -10,23 +10,23 @@ import './HeroSection.css';
 
 export default function HeroSection() {
   const { siteContent, divisions } = useAuth();
-  const bookTalentLink = siteContent.bookTalentLink || '/talent';
+  const bookTalentLink = '/contact?type=booking';
   const reachOutLink = siteContent.reachOutLink || '/contact';
   const isExternal = (url) => /^(https?:|mailto:|tel:)/i.test(url);
   const divisionLinks = divisions.map((division) => ({ label: division.name, path: divisionPath(division), external: Boolean(division.external) }));
   const [showMoreSocials, setShowMoreSocials] = useState(false);
   const landingLinks = [
-    ...navigationLinks.filter((item) => item.path !== '/contact'),
+    ...navigationLinks.filter((item) => item.path !== '/contact' && item.path !== '/blog'),
     { label: 'CONTACT', path: '/contact' },
+    { label: 'BLOGS', path: '/blog' },
     ...divisionLinks.filter((item) => item.external),
   ];
 
   return (
     <section className="hero-section" aria-label="Hero Introduction">
-      {/* Cinematic Video Background with Sound Toggle and Poster fallback */}
+      {/* Hero video background */}
       <VideoBackground
-        videoSrc="/assets/videos/hero-cinematic.mp4"
-        posterSrc="/assets/images/general/hero-poster.jpg"
+        videoSrc="/assets/videos/hero section.mp4"
         overlayOpacity={0.62}
         showSoundToggle={false}
       />
@@ -80,8 +80,8 @@ export default function HeroSection() {
 
           <RevealAnimation delay={0.65} yOffset={12}>
             <div className="hero-primary-actions" aria-label="Primary actions">
-              {isExternal(bookTalentLink) ? <a className="hero-primary-button hero-primary-button-light" href={bookTalentLink}>BOOK TALENT <span aria-hidden="true">↗</span></a> : <Link className="hero-primary-button hero-primary-button-light" to={bookTalentLink}>BOOK TALENT <span aria-hidden="true">↗</span></Link>}
-              {isExternal(reachOutLink) ? <a className="hero-primary-button hero-primary-button-outline" href={reachOutLink}>REACH OUT <span aria-hidden="true">↗</span></a> : <Link className="hero-primary-button hero-primary-button-outline" to={reachOutLink}>REACH OUT <span aria-hidden="true">↗</span></Link>}
+              {isExternal(bookTalentLink) ? <a className="hero-primary-button hero-primary-button-light" href={bookTalentLink}>BOOK TALENT</a> : <Link className="hero-primary-button hero-primary-button-light" to={bookTalentLink}>BOOK TALENT</Link>}
+              {isExternal(reachOutLink) ? <a className="hero-primary-button hero-primary-button-outline" href={reachOutLink}>REACH OUT</a> : <Link className="hero-primary-button hero-primary-button-outline" to={reachOutLink}>REACH OUT</Link>}
             </div>
           </RevealAnimation>
 
@@ -99,9 +99,9 @@ export default function HeroSection() {
               <a href={siteContent.youtube || companyDetails.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8Z"/><path d="m10 9 5 3-5 3z"/></svg>
               </a>
-              <a href={siteContent.x || companyDetails.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+              {showMoreSocials && <a href={siteContent.x || companyDetails.x} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 19 20M19 4 5 20M5 4h4l10 16h-4L5 4Z"/></svg>
-              </a>
+              </a>}
               {showMoreSocials && <a href={siteContent.threads || companyDetails.threads} target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 11.1c-.4-4.2-2.6-6.3-6.2-6.3-4.1 0-6.5 2.8-6.5 7.2s2.4 7.2 6.5 7.2c3.2 0 5.2-1.8 5.2-4.5 0-2.1-1.4-3.5-3.7-3.5-2 0-3.2 1-3.2 2.5 0 1.2.9 2 2.2 2 1.8 0 3.2-1.5 3.2-3.8 0-2.1-.9-3.8-2.7-4.8"/></svg>
               </a>}
@@ -111,8 +111,8 @@ export default function HeroSection() {
               {showMoreSocials && <a href={siteContent.facebook || companyDetails.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5c-.8-.1-1.8-.2-3-.2-3 0-5 1.8-5 5.2V9H7v4h3v8h4Z"/></svg>
               </a>}
-              <button type="button" className="hero-social-more" onClick={() => setShowMoreSocials((visible) => !visible)} aria-expanded={showMoreSocials} aria-label={showMoreSocials ? 'Show fewer social links' : 'Show 3 more social links'}>
-                {showMoreSocials ? '−' : '+3'}
+              <button type="button" className="hero-social-more" onClick={() => setShowMoreSocials((visible) => !visible)} aria-expanded={showMoreSocials} aria-label={showMoreSocials ? 'Show fewer social links' : 'Show 4 more social links'}>
+                {showMoreSocials ? '−' : '+4'}
               </button>
             </nav>
           </RevealAnimation>

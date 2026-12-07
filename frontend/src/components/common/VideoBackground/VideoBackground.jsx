@@ -3,8 +3,8 @@ import { Volume2, VolumeX } from 'lucide-react';
 import './VideoBackground.css';
 
 export default function VideoBackground({
-  videoSrc = '/assets/videos/hero-cinematic.mp4',
-  posterSrc = '/assets/images/general/hero-poster.jpg',
+  videoSrc,
+  posterSrc,
   overlayOpacity = 0.65,
   showSoundToggle = true,
   className = '',
@@ -39,11 +39,13 @@ export default function VideoBackground({
   return (
     <div className={`video-bg-container ${className}`}>
       {/* Poster Image fallback */}
-      <img
-        src={posterSrc}
-        alt="Visual Background"
-        className={`video-bg-poster ${isVideoLoaded && !hasVideoError ? 'video-bg-poster-fade' : ''}`}
-      />
+      {posterSrc && (
+        <img
+          src={posterSrc}
+          alt=""
+          className={`video-bg-poster ${isVideoLoaded && !hasVideoError ? 'video-bg-poster-fade' : ''}`}
+        />
+      )}
 
       {/* Video Element */}
       {!hasVideoError && (

@@ -23,13 +23,14 @@ export default function MobileMenu({ isOpen, onClose }) {
   }, [isOpen]);
 
   const navLinks = [
-    { label: 'Back to Home', path: '/' },
+    { label: 'Home', path: '/' },
     { label: 'Portfolio', path: '/portfolio' },
     { label: 'Divisions', path: '/divisions' },
     { label: 'Talent', path: '/talent' },
     { label: 'Services', path: '/services' },
     { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
+    { label: 'Blogs', path: '/blog' },
   ];
 
   return (
@@ -96,7 +97,7 @@ export default function MobileMenu({ isOpen, onClose }) {
             </div>
 
             <div className="mobile-menu-footer">
-            {currentUser ? <Button to="/account" onClick={onClose} variant="secondary" size="md" className="mobile-cta-full">Open Profile</Button> : <Button onClick={() => { onClose(); window.dispatchEvent(new Event('aurvee:open-login')); }} variant="secondary" size="md" className="mobile-cta-full">Log In</Button>}
+            {currentUser ? <Button to="/account" onClick={onClose} variant="secondary" size="md" className="mobile-cta-full">Open Profile</Button> : <Button onClick={() => { onClose(); window.dispatchEvent(new Event('aurvee:open-login')); }} variant="secondary" size="md" className="mobile-cta-full">Login / Register</Button>}
               <Button
                 to="/contact"
                 onClick={onClose}

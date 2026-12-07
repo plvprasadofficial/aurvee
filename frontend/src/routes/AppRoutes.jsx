@@ -11,12 +11,14 @@ const Divisions = lazy(() => import('../pages/Divisions/Divisions'));
 const Media = lazy(() => import('../pages/Media/Media'));
 const Talent = lazy(() => import('../pages/Talent/Talent'));
 const TalentProfile = lazy(() => import('../pages/TalentProfile/TalentProfile'));
+const TalentRegistration = lazy(() => import('../pages/TalentRegistration/TalentRegistration'));
 const Production = lazy(() => import('../pages/Production/Production'));
 const Shove = lazy(() => import('../pages/Shove/Shove'));
 const Services = lazy(() => import('../pages/Services/Services'));
 const Portfolio = lazy(() => import('../pages/Portfolio/Portfolio'));
 const ProjectDetails = lazy(() => import('../pages/ProjectDetails/ProjectDetails'));
 const Contact = lazy(() => import('../pages/Contact/Contact'));
+const Blog = lazy(() => import('../pages/Blog/Blog'));
 const NotFound = lazy(() => import('../pages/NotFound/NotFound'));
 const Account = lazy(() => import('../pages/Account/Account'));
 const DivisionRoute = lazy(() => import('../pages/DivisionRoute'));
@@ -59,6 +61,7 @@ export default function AppRoutes() {
             <Route path="/divisions" element={<AnimatedPage><Divisions /></AnimatedPage>} />
             <Route path="/media" element={<AnimatedPage><Media /></AnimatedPage>} />
             <Route path="/talent" element={<AnimatedPage><Talent /></AnimatedPage>} />
+            <Route path="/talent/register" element={<AnimatedPage><TalentRegistration /></AnimatedPage>} />
             <Route path="/talent/:id" element={<AnimatedPage><TalentProfile /></AnimatedPage>} />
             <Route path="/production" element={<AnimatedPage><Production /></AnimatedPage>} />
             <Route path="/shove" element={<AnimatedPage><Shove /></AnimatedPage>} />
@@ -66,6 +69,7 @@ export default function AppRoutes() {
             <Route path="/portfolio" element={<AnimatedPage><Portfolio /></AnimatedPage>} />
             <Route path="/portfolio/:id" element={<AnimatedPage><ProjectDetails /></AnimatedPage>} />
             <Route path="/contact" element={<AnimatedPage><Contact /></AnimatedPage>} />
+            <Route path="/blog" element={<AnimatedPage><Blog /></AnimatedPage>} />
             <Route path="/account" element={<AnimatedPage><Account /></AnimatedPage>} />
             <Route path="/:divisionSlug" element={<AnimatedPage><DivisionRoute /></AnimatedPage>} />
             <Route path="*" element={<AnimatedPage><NotFound /></AnimatedPage>} />

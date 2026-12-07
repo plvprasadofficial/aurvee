@@ -4,7 +4,7 @@ import { divisionsData, withCoreDivisions } from '../data/divisions';
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = 'aurvee_access_token';
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 async function api(path, { token, ...options } = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -17,7 +17,7 @@ async function api(path, { token, ...options } = {}) {
   });
   if (response.status === 204) return null;
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload.error || 'The server could not complete that request.');
+  if (!response.ok) throw new Error(payload.error || `The server returned HTTP ${response.status} for ${path}.`);
   return payload;
 }
 
@@ -37,6 +37,7 @@ export function AuthProvider({ children }) {
   const [manifesto, setManifesto] = useState([]);
   const [categories, setCategories] = useState([]);
   const [publicTalent, setPublicTalent] = useState([]);
+  const [blogPosts, setBlogPosts] = useState([]);
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState('');
 
@@ -46,11 +47,11 @@ export function AuthProvider({ children }) {
     let active = true;
     Promise.allSettled([
       api('/api/public/content/site'), api('/api/public/content/services'), api('/api/public/content/portfolio'),
-      api('/api/public/content/divisions'), api('/api/public/content/manifesto'), api('/api/public/talent'), api('/api/public/content/talent-categories'),
+      api('/api/public/content/divisions'), api('/api/public/content/manifesto'), api('/api/public/talent'), api('/api/public/content/talent-categories'), api('/api/public/content/blog'),
     ]).then((results) => {
       if (!active) return;
       const values = results.map((result) => result.status === 'fulfilled' ? result.value : null);
-      const [site, serviceData, portfolioData, divisionData, manifestoData, talentData, categoryData] = values;
+      const [site, serviceData, portfolioData, divisionData, manifestoData, talentData, categoryData, blogData] = values;
       setSiteContent(site && !Array.isArray(site) ? site : {});
       setServices(Array.isArray(serviceData) && serviceData.length ? serviceData : defaultServiceCategories);
       setPortfolio(Array.isArray(portfolioData) ? portfolioData : []);
@@ -58,6 +59,7 @@ export function AuthProvider({ children }) {
       setManifesto(Array.isArray(manifestoData) ? manifestoData : []);
       setPublicTalent(Array.isArray(talentData) ? talentData : []);
       setCategories((Array.isArray(categoryData) && categoryData.length ? categoryData : ['Model', 'Actor', 'Creator', 'Photographer', 'Cinematographer', 'Beautician']).filter((category) => category !== 'Student'));
+      setBlogPosts(Array.isArray(blogData) ? blogData : []);
       const failures = results.filter((result) => result.status === 'rejected');
       if (failures.length) setLoadError(`${failures.length} public content request(s) could not be loaded.`);
     }).finally(() => { if (active) setReady(true); });
@@ -97,16 +99,19 @@ export function AuthProvider({ children }) {
   const removeUser = async (id) => { await api(`/api/admin/users/${id}`, { token, method: 'DELETE' }); setUsers((previous) => previous.filter((user) => String(user.id) !== String(id))); refreshPublicTalent().catch(() => {}); };
   const updateUser = async (id, patch) => { const updated = await api(`/api/admin/users/${id}`, { token, method: 'PATCH', body: JSON.stringify(patch) }); setUsers((previous) => previous.map((user) => String(user.id) === String(id) ? updated : user)); if (String(currentUser?.id) === String(id)) setCurrentUser(updated); refreshPublicTalent().catch(() => {}); return updated; };
   const saveContent = async (key, value) => api(`/api/admin/content/${key}`, { token, method: 'PUT', body: JSON.stringify(value) });
+  const loadRequests = async () => api('/api/admin/requests', { token });
+  const updateRequestStatus = async (id, status) => api(`/api/admin/requests/${id}`, { token, method: 'PATCH', body: JSON.stringify({ status }) });
   const updateSiteContent = async (patch) => { const next = { ...siteContent, ...patch }; await saveContent('site', next); setSiteContent(next); };
   const updateServices = async (next) => { const saved = await saveContent('services', next); setServices(saved); };
   const updatePortfolio = async (next) => { const saved = await saveContent('portfolio', next); setPortfolio(saved); };
   const updateDivisions = async (next) => { const saved = await saveContent('divisions', next); setDivisions(withCoreDivisions(saved)); };
   const updateCategories = async (next) => { const saved = await saveContent('talent-categories', next); setCategories(saved); };
+  const updateBlogPosts = async (next) => { const saved = await saveContent('blog', next); setBlogPosts(Array.isArray(saved) ? saved : []); };
   const updateManifesto = async (next) => { const saved = await saveContent('manifesto', next); setManifesto(saved); };
   const updateMyProfile = async (profile) => { const updated = await api('/api/auth/me', { token, method: 'PATCH', body: JSON.stringify(profile) }); setCurrentUser(updated); refreshPublicTalent().catch(() => {}); return updated; };
   const uploadFile = async (file) => { const body = new FormData(); body.append('file', file); const result = await api('/api/uploads', { token, method: 'POST', body }); return `${API_BASE}${result.url}`; };
 
-  const value = useMemo(() => ({ token, currentUser, users, siteContent, services, portfolio, divisions, manifesto, categories, publicTalent, ready, loadError, login, logout, changePassword, createUser, removeUser, updateUser, updateMyProfile, refreshUsers, updateSiteContent, updateServices, updatePortfolio, updateDivisions, updateManifesto, updateCategories, uploadFile }), [token, currentUser, users, siteContent, services, portfolio, divisions, manifesto, categories, publicTalent, ready, loadError]);
+  const value = useMemo(() => ({ token, currentUser, users, siteContent, services, portfolio, divisions, manifesto, categories, publicTalent, blogPosts, ready, loadError, login, logout, changePassword, createUser, removeUser, updateUser, updateMyProfile, refreshUsers, loadRequests, updateRequestStatus, updateSiteContent, updateServices, updatePortfolio, updateDivisions, updateManifesto, updateCategories, updateBlogPosts, uploadFile }), [token, currentUser, users, siteContent, services, portfolio, divisions, manifesto, categories, publicTalent, blogPosts, ready, loadError]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

@@ -92,7 +92,6 @@
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: #fff;
   text-decoration: none;
   transition: gap var(--transition-fast), color var(--transition-fast);

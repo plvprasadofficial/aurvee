@@ -21,3 +21,16 @@ CREATE TABLE IF NOT EXISTS site_content (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_content_user FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 );
+
+CREATE TABLE IF NOT EXISTS contact_requests (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  request_type ENUM('inquiry','booking','project') NOT NULL,
+  name VARCHAR(160) NOT NULL,
+  email VARCHAR(254) NOT NULL,
+  whatsapp VARCHAR(40) NOT NULL,
+  talent VARCHAR(160) NOT NULL DEFAULT '',
+  message TEXT NOT NULL,
+  status ENUM('new','contacted','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_request_status_created (status, created_at)
+);

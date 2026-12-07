@@ -11,12 +11,12 @@ This guide takes you from installing the tools through running, editing, buildin
 
 Install these tools before starting:
 
-| Tool | Minimum | What it is used for |
-| --- | --- | --- |
-| Node.js and npm | Node.js 20 | Frontend development and builds |
-| Go | Go 1.23 | Running and building the API |
-| MySQL | MySQL 8 | Users and editable site content |
-| Git | Recent version | Source control |
+| Tool            | Minimum        | What it is used for             |
+| --------------- | -------------- | ------------------------------- |
+| Node.js and npm | Node.js 20     | Frontend development and builds |
+| Go              | Go 1.23        | Running and building the API    |
+| MySQL           | MySQL 8        | Users and editable site content |
+| Git             | Recent version | Source control                  |
 
 Check the installations:
 
@@ -102,6 +102,11 @@ ADMIN_PASSWORD=choose-a-unique-password-of-at-least-12-characters
 API_ADDR=:8080
 UPLOAD_DIR=./uploads
 WEB_ORIGIN=http://localhost:3000
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USERNAME=your-smtp-username
+SMTP_PASSWORD=your-smtp-password
+SMTP_FROM=website@your-domain.com
 ```
 
 Generate a strong JWT secret in another terminal:
@@ -172,12 +177,12 @@ The site has no prefilled content. Add your approved text and media through the 
 
 ## 7. Roles and permissions
 
-| Role | Access |
-| --- | --- |
-| Admin | Edit website content, manage users, and create managers and talent |
-| Manager | Edit website content and create and manage talent accounts |
-| Talent | Update their own profile and upload profile images |
-| Public visitor | Browse published site content and email Aurvee |
+| Role           | Access                                                             |
+| -------------- | ------------------------------------------------------------------ |
+| Admin          | Edit website content, manage users, and create managers and talent |
+| Manager        | Edit website content and create and manage talent accounts         |
+| Talent         | Update their own profile and upload profile images                 |
+| Public visitor | Browse published site content and email Aurvee                     |
 
 New talent and manager accounts start with a temporary password. They must choose a new password (at least 12 characters) at first sign-in before using authenticated workspace actions. Admins can reset manager and talent passwords; managers can reset talent passwords. A reset temporary password triggers the same required change. Share reset passwords directly with the account holder.
 
@@ -196,27 +201,27 @@ The included upload directory is local to one API host. For a multi-server or pr
 
 Public routes:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/health` | API health check |
-| `GET` | `/api/public/content/site` | Public site settings |
-| `GET` | `/api/public/content/divisions` | Published divisions |
-| `GET` | `/api/public/content/services` | Published services |
-| `GET` | `/api/public/content/portfolio` | Published portfolio |
-| `GET` | `/api/public/content/manifesto` | About page statements |
-| `GET` | `/api/public/talent` | Public talent names |
-| `POST` | `/api/auth/login` | Sign in |
+| Method   | Path                              | Purpose               |
+| -------- | --------------------------------- | --------------------- |
+| `GET`  | `/api/health`                   | API health check      |
+| `GET`  | `/api/public/content/site`      | Public site settings  |
+| `GET`  | `/api/public/content/divisions` | Published divisions   |
+| `GET`  | `/api/public/content/services`  | Published services    |
+| `GET`  | `/api/public/content/portfolio` | Published portfolio   |
+| `GET`  | `/api/public/content/manifesto` | About page statements |
+| `GET`  | `/api/public/talent`            | Public talent names   |
+| `POST` | `/api/auth/login`               | Sign in               |
 
 Authenticated routes:
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET`, `PATCH` | `/api/auth/me` | Read or update the signed-in account |
-| `GET`, `POST` | `/api/admin/users` | List or create users, based on role |
-| `PATCH`, `DELETE` | `/api/admin/users/{id}` | Update or remove an account, based on role |
-| `PUT` | `/api/admin/content/{key}` | Save site, divisions, services, portfolio or manifesto content |
-| `POST` | `/api/uploads` | Upload an image or video (multipart field name: `file`, max 100 MB) |
-| `GET` | `/uploads/{filename}` | Serve an uploaded media file |
+| Method                | Path                         | Purpose                                                               |
+| --------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| `GET`, `PATCH`    | `/api/auth/me`             | Read or update the signed-in account                                  |
+| `GET`, `POST`     | `/api/admin/users`         | List or create users, based on role                                   |
+| `PATCH`, `DELETE` | `/api/admin/users/{id}`    | Update or remove an account, based on role                            |
+| `PUT`               | `/api/admin/content/{key}` | Save site, divisions, services, portfolio or manifesto content        |
+| `POST`              | `/api/uploads`             | Upload an image or video (multipart field name: `file`, max 100 MB) |
+| `GET`               | `/uploads/{filename}`      | Serve an uploaded media file                                          |
 
 Content changes require an admin or manager token. Uploads require an authenticated account. The API enforces the user-role rules independently of the frontend.
 
@@ -246,7 +251,7 @@ Deploy the frontend and API separately:
 1. Deploy `frontend/` as the frontend project root. Its Vercel configuration is in `frontend/vercel.json`.
 2. Build the frontend with `VITE_API_URL` set to the public API address.
 3. Deploy the Go API on a server or container that can connect to MySQL and persist its upload directory.
-4. Configure `MYSQL_DSN`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `API_ADDR`, `UPLOAD_DIR`, and `WEB_ORIGIN` in the API host's environment.
+4. Configure `MYSQL_DSN`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `API_ADDR`, `UPLOAD_DIR`, and `WEB_ORIGIN` in the API host's environment. Add the SMTP settings to send talent registration and approval emails.
 5. Use HTTPS for both applications and back up MySQL and uploaded files.
 
 Do not use the example credentials or expose secret environment files in a public repository.

@@ -27,7 +27,7 @@ export default function Divisions() {
 
       {/* Division Cards List */}
       <section className="section divisions-list-section section-darker">
-        <div className="divisions-full-width">
+        <div className="container divisions-full-width">
           <div className="divisions-full-stack">
             {divisionsData.map((division, idx) => (
               <RevealAnimation key={division.id} delay={0.1} yOffset={30}>

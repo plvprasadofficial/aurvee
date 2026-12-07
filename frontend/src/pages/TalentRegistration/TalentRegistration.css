@@ -1,0 +1,50 @@
+.talent-registration-page { min-height: 70vh; padding-top: var(--header-height); }
+.talent-registration-container { max-width: 760px; }
+.talent-registration-back { display: inline-block; margin-bottom: 2rem; color: var(--text-secondary); text-decoration: none; }
+.talent-registration-container h1 { margin: .15rem 0 .7rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.06em; }
+.talent-registration-intro { max-width: 700px; color: var(--text-secondary); line-height: 1.7; }
+.talent-registration-login { color: var(--text-secondary); font-size: .85rem; }
+.talent-registration-login button { padding: 0; color: var(--accent-gold); text-decoration: underline; text-underline-offset: .2em; }
+.talent-registration-form { display: grid; gap: 1.4rem; margin-top: 2.5rem; }
+.talent-registration-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.talent-registration-phone-row { display: grid; grid-template-columns: minmax(145px, .6fr) minmax(0, 1.4fr); gap: .85rem; }
+.talent-registration-field { display: flex; min-width: 0; flex-direction: column; gap: .5rem; color: var(--text-secondary); font-size: .8rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.talent-registration-label { display: block; }
+.talent-registration-required { color: var(--accent-gold); }
+.talent-registration-field input, .talent-registration-field textarea, .talent-registration-field select { width: 100%; min-height: 50px; padding: .9rem 1rem; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-primary); background: var(--bg-card); font: 400 .95rem/1.5 var(--font-body); letter-spacing: normal; text-transform: none; }
+.talent-registration-field small { color: var(--text-muted); font-size: .75rem; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.talent-registration-field input:focus, .talent-registration-field textarea:focus, .talent-registration-field select:focus { outline: 1px solid var(--accent-gold); border-color: var(--accent-gold); }
+.talent-registration-wide { grid-column: 1; }
+.talent-registration-form-section { display: grid; gap: 1rem; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--border-subtle); }
+.talent-registration-form-section h2 { margin: 0; font-size: 1.15rem; text-transform: none; }
+.talent-registration-section-copy { margin: -.5rem 0 0; color: var(--text-secondary); line-height: 1.55; }
+.talent-registration-form-section .talent-registration-grid { margin-top: .25rem; }
+.talent-registration-language-control { display: grid; gap: .5rem; }
+.talent-registration-language-control > small { color: var(--text-muted); font-size: .73rem; }
+.talent-registration-language-suggestions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.talent-registration-language-suggestions button { padding: .45rem .7rem; border: 1px solid var(--border-subtle); border-radius: 999px; color: var(--text-secondary); background: var(--bg-card); cursor: pointer; }
+.talent-registration-language-suggestions button:hover { border-color: var(--accent-gold); color: var(--text-primary); }
+.talent-registration-language-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.talent-registration-language-chips li { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .55rem .35rem .75rem; border-radius: 999px; background: var(--bg-secondary); color: var(--text-primary); font-size: .78rem; }
+.talent-registration-language-chips button { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; color: inherit; background: transparent; cursor: pointer; }
+.talent-registration-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.talent-registration-photo-field { position: relative; display: grid; gap: .5rem; padding: .8rem; border: 1px solid var(--border-subtle); border-radius: 5px; color: var(--text-secondary); font-size: .8rem; font-weight: 600; cursor: pointer; }
+.talent-registration-photo-preview { display: grid; width: 100%; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; color: var(--text-muted); background: var(--bg-secondary); }
+.talent-registration-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.talent-registration-photo-prompt { overflow: hidden; color: var(--text-muted); font-size: .72rem; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.talent-registration-photo-field input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.talent-registration-categories { margin: 0; padding: 1rem; border: 1px solid var(--border-subtle); }
+.talent-registration-categories legend { padding-inline: .5rem; color: var(--text-secondary); font-size: .7rem; font-weight: 600; letter-spacing: .12em; }
+.talent-registration-categories > div { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
+.talent-registration-categories label { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-secondary); font-size: .85rem; }
+.talent-registration-categories input { accent-color: var(--accent-gold); }
+.talent-registration-whatsapp-optin { display: inline-flex; align-items: flex-start; gap: .65rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.5; letter-spacing: normal; text-transform: none; }
+.talent-registration-whatsapp-optin input { flex: 0 0 auto; margin-top: .2rem; accent-color: var(--accent-gold); }
+.talent-registration-submit { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; justify-self: start; gap: .6rem; padding: .8rem 1.25rem; border: 1px solid var(--accent-gold); color: var(--text-primary); background: transparent; cursor: pointer; font: 600 .72rem var(--font-body); letter-spacing: .12em; }
+.talent-registration-submit:hover { color: #111; background: var(--accent-gold); }
+.talent-registration-submit:disabled { opacity: .6; cursor: wait; }
+.talent-registration-success { display: flex; gap: 1rem; margin-top: 2.5rem; padding: 1.5rem; border: 1px solid var(--border-subtle); color: var(--accent-gold); }
+.talent-registration-success h2 { margin: 0 0 .5rem; color: var(--text-primary); font-size: 1.25rem; }
+.talent-registration-success p { margin: 0; color: var(--text-secondary); line-height: 1.7; }
+.talent-registration-error { color: #a23b32; }
+@media (max-width: 640px) { .talent-registration-wide { grid-column: auto; } .talent-registration-phone-row { grid-template-columns: 1fr; } }

@@ -3,6 +3,22 @@
   padding-top: var(--header-height);
 }
 
+.contact-form-container { max-width: 900px; }
+.contact-request-form { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+.contact-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.contact-field { display: flex; flex-direction: column; gap: .55rem; color: var(--text-secondary); font-size: .72rem; font-weight: 600; letter-spacing: .12em; }
+.contact-field input, .contact-field textarea, .contact-field select { width: 100%; padding: .95rem 1rem; border: 1px solid var(--border-subtle); border-radius: 0; color: var(--text-primary); background: var(--bg-card); font: 400 .95rem/1.5 var(--font-body); letter-spacing: normal; text-transform: none; }
+.contact-field textarea { resize: vertical; }
+.contact-field input:focus, .contact-field textarea:focus, .contact-field select:focus { outline: 1px solid var(--accent-gold); border-color: var(--accent-gold); }
+.contact-request-submit { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; gap: .7rem; min-height: 48px; padding: .8rem 1.3rem; border: 1px solid var(--accent-gold); color: var(--text-primary); background: transparent; cursor: pointer; font: 600 .72rem var(--font-body); letter-spacing: .12em; transition: background .2s, color .2s; }
+.contact-request-submit:hover { color: #111; background: var(--accent-gold); }
+.contact-request-submit:disabled { opacity: .65; cursor: wait; }
+.contact-request-note { color: var(--text-muted); font-size: .8rem; }
+.contact-submission-success { display: flex; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; padding: 1.5rem; border: 1px solid var(--border-subtle); color: var(--accent-gold); }
+.contact-submission-success h2 { margin: 0 0 .5rem; color: var(--text-primary); font-size: 1.25rem; }
+.contact-submission-success p { margin: 0; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 620px) { .contact-form-grid { grid-template-columns: 1fr; } }
+
 .contact-page-hero {
   padding-top: clamp(3rem, 6vw, 6rem);
   padding-bottom: clamp(2rem, 4vw, 4rem);
@@ -80,7 +96,6 @@
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-secondary);
 }
 
@@ -168,7 +183,6 @@
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   border: none;
   cursor: pointer;
   transition: all var(--transition-smooth);
@@ -218,7 +232,6 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -259,7 +272,6 @@
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 0.2rem;
 }

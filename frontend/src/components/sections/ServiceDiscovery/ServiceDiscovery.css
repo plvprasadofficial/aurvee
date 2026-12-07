@@ -53,7 +53,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
   cursor: pointer;
   transition: color var(--transition-fast);
@@ -79,7 +78,6 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   color: var(--accent-gold);
-  text-transform: uppercase;
 }
 
 .step-question {
@@ -233,7 +231,6 @@
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 

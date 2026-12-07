@@ -6,6 +6,7 @@ export const navigationLinks = [
   { label: 'Services', path: '/services' },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
+  { label: 'Blogs', path: '/blog' },
 ];
 
 // Division navigation entries are generated from database content at runtime.

@@ -6,6 +6,7 @@
   height: 100%;
   overflow: hidden;
   z-index: 0;
+  background: #0b0b0b;
 }
 
 .video-bg-element {
@@ -62,7 +63,6 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   border-radius: 40px;
   cursor: pointer;
   transition: all var(--transition-fast);

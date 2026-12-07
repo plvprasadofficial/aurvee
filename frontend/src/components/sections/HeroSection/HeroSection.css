@@ -26,7 +26,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .hero-headline {
@@ -40,7 +40,7 @@
 .hero-logo-reveal { display: flex; justify-content: center; width: 100%; }
 .hero-logo {
   display: block;
-  width: 100%;
+  width: 67%;
   max-width: 900px;
   height: auto;
   margin-inline: auto;
@@ -58,11 +58,11 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  margin-block: 0;
 }
 
-.hero-primary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: .3rem; }
-.hero-primary-button { display: inline-flex; min-width: 142px; min-height: 46px; align-items: center; justify-content: center; gap: .85rem; padding: .75rem 1rem; border: 1px solid rgba(255,255,255,.7); color: #171615; background: rgba(255,255,255,.94); font-size: .68rem; font-weight: 700; letter-spacing: .12em; transition: transform .2s ease, background .2s ease; }
-.hero-primary-button span { font-size: 1rem; }
+.hero-primary-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: .3rem; }
+.hero-primary-button { display: inline-flex; min-width: 142px; min-height: 46px; align-items: center; justify-content: center; padding: .75rem 1rem; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; color: #171615; background: rgba(255,255,255,.94); font-size: .68rem; font-weight: 700; letter-spacing: .12em; transition: transform .2s ease, background .2s ease; }
 .hero-primary-button-light { color: #fff; background: rgba(16,16,16,.38); backdrop-filter: blur(10px); }
 .hero-primary-button-outline { color: #fff; background: transparent; }
 .hero-primary-button:hover { transform: translateY(-2px); background: #fff; color: #171615; }
@@ -118,23 +118,21 @@
 }
 
 .hero-social-links {
-  position: absolute;
-  top: 50%;
-  right: clamp(1.25rem, 4vw, 3.5rem);
-  z-index: 6;
+  position: static;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  transform: translateY(-50%);
+  gap: 0.875rem;
+  margin-top: 0.25rem;
 }
 
 .hero-social-links a,
 .hero-social-more {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 50%;
@@ -195,6 +193,10 @@
   .hero-content { max-width: calc(100% - 100px); }
 }
 
+@media (max-width: 992px) {
+  .hero-tabs-reveal { display: none; }
+}
+
 @media (max-width: 768px) {
   .hero-section {
     min-height: 100svh;
@@ -209,7 +211,7 @@
     gap: 1rem;
   }
 
-  .hero-primary-actions { width: min(100%, 400px); justify-content: center; gap: .5rem; margin-inline: auto; }
+  .hero-primary-actions { width: min(100%, 400px); justify-content: center; gap: .75rem; margin-inline: auto; }
   .hero-primary-button { flex: 1 1 40%; min-width: 0; padding-inline: .55rem; font-size: .59rem; }
 
   .hero-headline {
@@ -222,23 +224,17 @@
   }
 
   .hero-social-links {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    flex-wrap: wrap;
     max-width: 100%;
-    gap: 0.55rem;
+    gap: 0.75rem;
     margin-top: .75rem;
   }
 
-  .hero-tabs-reveal { width: 100%; }
-  .hero-tab-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 400px); max-width: 100%; margin: .5rem auto 0; }
   .hero-tab { width: 100%; min-height: 44px; padding-inline: .45rem; font-size: .62rem; text-align: center; }
   .hero-content { gap: .85rem; }
   .hero-section { padding-bottom: 2rem; }
 
   .hero-social-links a,
-  .hero-social-more { width: 40px; height: 40px; }
+  .hero-social-more { width: 34px; height: 34px; }
 
 }
 
@@ -246,5 +242,5 @@
   .hero-section { padding-inline: .85rem; }
   .hero-primary-actions { flex-direction: column; width: min(100%, 320px); }
   .hero-primary-button { flex-basis: auto; width: 100%; }
-  .hero-social-links a, .hero-social-more { width: 36px; height: 36px; }
+  .hero-social-links a, .hero-social-more { width: 32px; height: 32px; }
 }

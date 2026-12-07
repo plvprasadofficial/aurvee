@@ -2,6 +2,13 @@
   width: 100%;
 }
 
+.talent-registration-invite { border-bottom: 1px solid var(--border-subtle); }
+.talent-registration-invite .container { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.talent-registration-invite h2 { margin: .5rem 0; font-size: clamp(1.8rem, 4vw, 3rem); text-transform: none; }
+.talent-registration-invite p { margin: 0; color: var(--text-secondary); }
+.talent-registration-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+@media (max-width: 640px) { .talent-registration-invite .container { align-items: flex-start; flex-direction: column; } .talent-registration-actions { width: 100%; flex-direction: column; } }
+
 .talent-page-hero {
   position: relative;
   display: flex;

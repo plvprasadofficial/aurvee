@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, LockKeyhole } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../../auth/AuthContext';
 import { companyDetails } from '../../../config/company';
 import './LoginDialog.css';
@@ -28,6 +29,10 @@ export default function LoginDialog({ onSuccess }) {
       {error && <p className="login-dialog-error" role="alert">{error}</p>}
       <button className="account-primary-button" type="submit">Continue securely <ArrowUpRight size={17} /></button>
     </form>
+    <div className="login-dialog-register">
+      <p>New to Aurvee?</p>
+      <Link to="/talent/register" className="login-dialog-register-button" onClick={onSuccess}>Register</Link>
+    </div>
     <p className="login-dialog-support">Need a password reset? <a href={`mailto:${supportEmail}`}>Contact support</a></p>
   </div>;
 }

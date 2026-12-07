@@ -3,6 +3,12 @@
   padding-top: calc(var(--header-height) + 2.5rem);
 }
 .talent-profile-private-card { display: grid; min-height: 48vh; align-content: center; justify-items: start; gap: 1.5rem; }
+.talent-profile-image-placeholder { width: 100%; height: 100%; min-height: 340px; background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card)); }
+.talent-profile-public-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.talent-profile-public-gallery figure { min-width: 0; margin: 0; }
+.talent-profile-public-gallery img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.talent-profile-public-gallery figcaption { padding-top: .55rem; color: var(--text-secondary); font-size: .72rem; letter-spacing: .08em; }
+@media (max-width: 620px) { .talent-profile-public-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .talent-profile-topline {
   display: flex;
@@ -130,9 +136,21 @@
   overflow-wrap: anywhere;
 }
 
+.talent-profile-admin-contact { display: grid; gap: .2rem; width: 100%; margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--border-medium); background: var(--bg-secondary); }
+.talent-profile-admin-contact-heading { margin-bottom: .35rem; }
+.talent-profile-admin-contact-heading .eyebrow { color: var(--accent-gold); }
+.talent-profile-admin-contact-heading h2 { margin: .25rem 0 .45rem; font-size: 1rem; text-transform: none; }
+.talent-profile-admin-contact > a { display: grid; grid-template-columns: 22px 92px minmax(0, 1fr); align-items: center; gap: .55rem; min-width: 0; padding: .55rem 0; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .8rem; text-decoration: none; }
+.talent-profile-admin-contact > a svg { color: var(--accent-gold); }
+.talent-profile-admin-contact > a strong { overflow-wrap: anywhere; color: var(--text-primary); font-weight: 500; }
+.talent-profile-admin-contact > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
 .talent-profile-title-block .btn .btn-label { white-space: normal; }
 
 .talent-profile-gallery-section { background: var(--bg-secondary); }
+.talent-profile-digitals { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.talent-profile-digitals a { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem .9rem; border: 1px solid var(--border-subtle); color: var(--text-primary); text-decoration: none; }
+.talent-profile-digitals a:hover { border-color: var(--accent-gold); }
 
 .talent-profile-gallery-heading {
   display: flex;

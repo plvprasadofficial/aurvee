@@ -1,8 +1,43 @@
-.shove-studio-float-button {
+.landing-contact-floats {
   position: fixed;
   right: clamp(1.25rem, 4vw, 3.5rem);
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: calc(var(--z-menu) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .65rem;
+}
+
+.landing-contact-float {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 50%;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  background: rgb(246 242 238 / 56%);
+  box-shadow: 0 8px 28px rgb(17 17 17 / 22%), inset 0 1px 0 rgb(255 255 255 / 78%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.landing-contact-float:hover { transform: translateY(-3px) scale(1.04); border-color: #fff; box-shadow: 0 12px 32px rgb(17 17 17 / 28%), inset 0 1px 0 #fff; }
+.landing-contact-float:disabled { opacity: .58; cursor: not-allowed; }
+.landing-contact-float:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+.landing-contact-float::after { position: absolute; inset: 4px; border: 1px solid rgb(255 255 255 / 55%); border-radius: inherit; content: ''; pointer-events: none; }
+.landing-contact-float svg { width: 19px; height: 19px; }
+
+.shove-studio-float-button {
+  position: relative;
   display: grid;
   width: 44px;
   aspect-ratio: 1;
@@ -54,16 +89,17 @@
 }
 
 @media (max-width: 600px) {
+  .landing-contact-float { width: 40px; height: 40px; }
   .shove-studio-float-button {
-    bottom: max(1rem, env(safe-area-inset-bottom));
     width: 40px;
   }
 }
 
 @media (max-width: 420px) {
+  .landing-contact-float { width: 36px; height: 36px; }
   .shove-studio-float-button { width: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shove-studio-float-button { transition: none; }
+  .landing-contact-float, .shove-studio-float-button { transition: none; }
 }

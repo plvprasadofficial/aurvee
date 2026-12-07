@@ -84,7 +84,7 @@ export default function Navbar({ onOpenMobileMenu, isMobileMenuOpen }) {
           <ul className="nav-links-list">
             <li>
               <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
-                Back to Home
+                Home
               </NavLink>
             </li>
             <li>
@@ -97,7 +97,7 @@ export default function Navbar({ onOpenMobileMenu, isMobileMenuOpen }) {
             </li>
 
             {/* Divisions Dropdown */}
-            <li className="nav-item-dropdown" ref={divisionsDropdownRef}>
+            <li className="nav-item-dropdown" ref={divisionsDropdownRef} onMouseEnter={() => setIsDivisionsDropdownOpen(true)} onMouseLeave={() => setIsDivisionsDropdownOpen(false)}>
               <button
                 type="button"
                 className={`nav-link nav-dropdown-trigger ${isDivisionsRouteActive ? 'nav-link-active' : ''}`}
@@ -170,12 +170,18 @@ export default function Navbar({ onOpenMobileMenu, isMobileMenuOpen }) {
                 Contact
               </NavLink>
             </li>
+
+            <li>
+              <NavLink to="/blog" className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}>
+                Blogs
+              </NavLink>
+            </li>
           </ul>
         </nav>
 
         {/* Right Action & Mobile Toggle */}
         <div className="navbar-actions">
-          {currentUser ? <Link to="/account" className="navbar-account-link">Profile</Link> : <button type="button" className="navbar-login-button" onClick={() => window.dispatchEvent(new Event('aurvee:open-login'))}>Log in</button>}
+          {currentUser ? <Link to="/account" className="navbar-account-link">Profile</Link> : <button type="button" className="navbar-login-button" onClick={() => window.dispatchEvent(new Event('aurvee:open-login'))}>Login / Register</button>}
           <button
             type="button"
             className="mobile-menu-toggle"

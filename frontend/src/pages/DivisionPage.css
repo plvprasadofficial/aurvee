@@ -157,7 +157,6 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-muted);
   transition: color var(--transition-fast);
 }

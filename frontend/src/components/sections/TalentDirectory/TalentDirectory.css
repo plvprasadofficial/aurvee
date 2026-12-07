@@ -64,7 +64,6 @@
   color: var(--text-secondary);
   font-size: 0.67rem;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   transition: color 180ms ease, background 180ms ease;
 }
 
@@ -104,7 +103,6 @@
 .talent-directory-location > span {
   font-size: 0.59rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .talent-directory-location select,
@@ -160,6 +158,11 @@
   color: var(--text-secondary);
   text-align: center;
 }
+
+.directory-pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 2rem 1rem 0; color: var(--text-secondary); font-size: .85rem; }
+.directory-pagination button { min-width: 6rem; padding: .65rem .9rem; border: 1px solid var(--border-medium); border-radius: 999px; color: var(--text-primary); background: transparent; cursor: pointer; font: inherit; transition: border-color .2s ease, color .2s ease, opacity .2s ease; }
+.directory-pagination button:hover:not(:disabled) { border-color: var(--accent-gold); color: var(--accent-gold); }
+.directory-pagination button:disabled { opacity: .4; cursor: not-allowed; }
 
 @media (max-width: 1050px) {
   .talent-directory-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }

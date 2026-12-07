@@ -5,7 +5,7 @@
 }
 
 .talent-card-private { display: block; min-height: 0; border: 1px solid var(--border-subtle); background: var(--bg-card); text-decoration: none; }
-.talent-card-private > span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 .9rem; padding: .7rem 0 .85rem; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+.talent-card-private > span { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 .9rem; padding: .7rem 0 .85rem; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .68rem; letter-spacing: .08em; }
 
 .talent-card-image-wrap {
   position: relative;
@@ -51,7 +51,6 @@
 .talent-card-view-profile {
   font-size: 0.65rem;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .talent-card-hover-category {
@@ -88,7 +87,6 @@
 .talent-card-hover-measurements dd {
   font-size: 0.58rem;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .talent-card-hover-measurements dt {

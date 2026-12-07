@@ -73,3 +73,49 @@ export function ManifestoEditor({ manifesto, updateManifesto, onSaved }) {
     {error && <p className="account-error" role="alert">{error}</p>}<div className="account-cms-actions"><button type="button" onClick={add}>+ Add statement</button><button type="button" className="account-primary-button" onClick={async () => { try { await updateManifesto(draft); onSaved(); setError(''); } catch (err) { setError(err.message); } }}>Save statements <ArrowUpRight size={16} /></button></div>
   </div>;
 }
+
+export function BlogEditor({ posts, updatePosts, uploadFile, onSaved }) {
+  const empty = { id: '', title: '', description: '', image: '', link: '', date: '' };
+  const [draft, setDraft] = useState(empty);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const change = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
+  const upload = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try { change('image', await uploadFile(file)); setError(''); }
+    catch (uploadError) { setError(uploadError.message); }
+    event.target.value = '';
+  };
+  const save = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      const post = { ...draft, id: draft.id || newId(), date: draft.date || new Date().toLocaleDateString('en', { year: 'numeric', month: 'long' }) };
+      const next = draft.id ? posts.map((item) => item.id === draft.id ? post : item) : [post, ...posts];
+      await updatePosts(next);
+      setDraft(empty); setError(''); onSaved();
+    } catch (saveError) { setError(saveError.message); }
+    finally { setBusy(false); }
+  };
+  const remove = async (id) => {
+    try { await updatePosts(posts.filter((post) => post.id !== id)); if (draft.id === id) setDraft(empty); setError(''); onSaved(); }
+    catch (saveError) { setError(saveError.message); }
+  };
+  return <section className="account-panel account-form account-cms-panel">
+    <span className="eyebrow">PUBLIC WEBSITE · ADMIN & MANAGER</span><h2>Blog posts</h2><p>Share a story with a photo, description, and optional link.</p>
+    <form className="account-cms-section" onSubmit={save}>
+      <div className="account-section-heading"><strong>{draft.id ? 'Edit post' : 'New post'}</strong>{draft.id && <button type="button" className="account-cms-delete" onClick={() => setDraft(empty)}>Cancel edit</button>}</div>
+      <label className="account-field">Title<input required maxLength="180" value={draft.title} onChange={(event) => change('title', event.target.value)} /></label>
+      <label className="account-field">Description<textarea required rows="4" value={draft.description} onChange={(event) => change('description', event.target.value)} /></label>
+      <div className="account-form-grid"><label className="account-field">Photo<input type="file" accept="image/*" onChange={upload} /></label><label className="account-field">External link (optional)<input type="url" value={draft.link} onChange={(event) => change('link', event.target.value)} placeholder="https://" /></label></div>
+      {draft.image && <img className="division-editor-preview" src={draft.image} alt="Blog post preview" />}
+      {error && <p className="account-error" role="alert">{error}</p>}
+      <button className="account-primary-button" type="submit" disabled={busy}>{busy ? 'Saving…' : draft.id ? 'Update post' : 'Publish post'} <ArrowUpRight size={16} /></button>
+    </form>
+    <div className="account-user-list">{posts.map((post) => <article className="account-user-row blog-editor-row" key={post.id}>
+      <div className="account-avatar">{post.image ? <img src={post.image} alt="" /> : <span>✦</span>}</div><div className="account-user-info"><strong>{post.title}</strong><span>{post.description.slice(0, 90)}{post.description.length > 90 ? '…' : ''}</span></div>
+      <div className="blog-editor-actions"><button type="button" className="blog-editor-edit" onClick={() => setDraft({ ...empty, ...post })}>Edit</button><button type="button" className="blog-editor-delete" onClick={() => remove(post.id)}>Delete</button></div>
+    </article>)}</div>
+  </section>;
+}

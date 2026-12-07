@@ -100,7 +100,6 @@
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -140,6 +139,9 @@
   align-self: stretch;
   justify-content: center;
 }
+
+.mobile-auth-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.mobile-auth-actions .mobile-cta-full { min-width: 0; padding-inline: .5rem; }
 
 .mobile-contact-line {
   display: flex;

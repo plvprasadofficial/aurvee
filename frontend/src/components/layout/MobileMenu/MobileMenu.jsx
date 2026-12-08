@@ -110,7 +110,7 @@ export default function MobileMenu({ isOpen, onClose }) {
 
               <div className="mobile-contact-line">
                 <span>{siteContent.contactEmail || companyDetails.email}</span>
-                <span>{companyDetails.phone}</span>
+                <span>{siteContent.contactPhone || companyDetails.phone}</span>
               </div>
             </div>
           </div>

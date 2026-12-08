@@ -8,6 +8,8 @@ import './FeaturedTalent.css';
 
 export default function FeaturedTalent() {
   const { publicTalent: talentProfiles } = useAuth();
+  const featuredProfiles = talentProfiles.filter((talent) => talent.profile?.landingPageFeatured).slice(0, 4);
+  if (!featuredProfiles.length) return null;
   return (
     <section className="section featured-talent-section section-border-bottom">
       <div className="container">
@@ -21,7 +23,7 @@ export default function FeaturedTalent() {
           <Button to="/talent" variant="text" size="md" icon={false}>Explore the roster <ArrowUpRight size={16} /></Button>
         </div>
         <div className="featured-talent-grid">
-          {talentProfiles.slice(0, 4).map((talent, index) => (
+          {featuredProfiles.map((talent, index) => (
             <TalentCard key={talent.id} talent={talent} className={`featured-talent-item talent-offset-${index + 1}`} />
           ))}
         </div>

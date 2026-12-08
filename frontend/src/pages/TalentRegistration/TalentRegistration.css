@@ -6,7 +6,7 @@
 .talent-registration-login { color: var(--text-secondary); font-size: .85rem; }
 .talent-registration-login button { padding: 0; color: var(--accent-gold); text-decoration: underline; text-underline-offset: .2em; }
 .talent-registration-form { display: grid; gap: 1.4rem; margin-top: 2.5rem; }
-.talent-registration-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.talent-registration-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .talent-registration-phone-row { display: grid; grid-template-columns: minmax(145px, .6fr) minmax(0, 1.4fr); gap: .85rem; }
 .talent-registration-field { display: flex; min-width: 0; flex-direction: column; gap: .5rem; color: var(--text-secondary); font-size: .8rem; font-weight: 600; letter-spacing: .02em; text-transform: none; }
 .talent-registration-label { display: block; }
@@ -38,6 +38,15 @@
 .talent-registration-categories > div { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
 .talent-registration-categories label { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-secondary); font-size: .85rem; }
 .talent-registration-categories input { accent-color: var(--accent-gold); }
+.talent-registration-checks, .talent-registration-links { margin: 0; padding: .9rem; border: 1px solid var(--border-subtle); }
+.talent-registration-checks legend, .talent-registration-links legend { padding-inline: .4rem; }
+.talent-registration-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.talent-registration-check-grid label { display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 400; letter-spacing: normal; }
+.talent-registration-field .talent-registration-check-grid input { width: 17px; min-height: 17px; height: 17px; margin: 0; padding: 0; accent-color: var(--accent-gold); }
+.talent-registration-other-input { margin-top: .7rem; }
+.talent-registration-link-row { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr); gap: .6rem; margin-bottom: .6rem; }
+.talent-registration-link-row select { min-width: 0; max-width: 100%; padding-inline: .4rem; font-size: .78rem; }
+.talent-registration-add-link { padding: .4rem 0; color: var(--text-primary); background: transparent; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .talent-registration-whatsapp-optin { display: inline-flex; align-items: flex-start; gap: .65rem; color: var(--text-secondary); font-size: .9rem; line-height: 1.5; letter-spacing: normal; text-transform: none; }
 .talent-registration-whatsapp-optin input { flex: 0 0 auto; margin-top: .2rem; accent-color: var(--accent-gold); }
 .talent-registration-submit { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; justify-self: start; gap: .6rem; padding: .8rem 1.25rem; border: 1px solid var(--accent-gold); color: var(--text-primary); background: transparent; cursor: pointer; font: 600 .72rem var(--font-body); letter-spacing: .12em; }
@@ -47,4 +56,4 @@
 .talent-registration-success h2 { margin: 0 0 .5rem; color: var(--text-primary); font-size: 1.25rem; }
 .talent-registration-success p { margin: 0; color: var(--text-secondary); line-height: 1.7; }
 .talent-registration-error { color: #a23b32; }
-@media (max-width: 640px) { .talent-registration-wide { grid-column: auto; } .talent-registration-phone-row { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .talent-registration-grid { grid-template-columns: 1fr; } .talent-registration-wide { grid-column: auto; } .talent-registration-phone-row { grid-template-columns: 1fr; } .talent-registration-link-row { grid-template-columns: 1fr; } }

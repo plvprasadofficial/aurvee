@@ -4,7 +4,8 @@ export const talentCategories = [
   'Creator',
   'Photographer',
   'Cinematographer',
-  'Beautician',
+  'HMU (Hair & Makeup Artist)',
+  'Stylist',
 ];
 
 // Keep the four service sections visible before any services have been added.

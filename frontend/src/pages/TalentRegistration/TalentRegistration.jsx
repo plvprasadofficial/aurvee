@@ -22,31 +22,37 @@ const photoSlots = [
 const roleFields = {
   model: [
     { key: 'playingAge', label: 'Playing age range', required: true, placeholder: 'For example, 20–26' },
-    { key: 'height', label: 'Height', required: true, placeholder: `5'10" / 178 cm` },
-    { key: 'weight', label: 'Weight', placeholder: '58 kg / 128 lbs' },
-    { key: 'bodyMeasurements', label: 'Body measurements', placeholder: 'Bust–waist–hips, or chest–waist–inseam–neck; include inches and cm' },
-    { key: 'clothingShoeSize', label: 'Clothing and shoe sizes', placeholder: 'Dress / suit / shirt and shoe sizes; include UK, US, or EU' },
+    { key: 'heightFeet', label: 'Height · feet', widget: 'select', required: true, options: Array.from({ length: 5 }, (_, i) => String(i + 4)) },
+    { key: 'heightInches', label: 'Height · inches', widget: 'select', required: true, options: Array.from({ length: 12 }, (_, i) => String(i)) },
+    { key: 'heightCm', label: 'Height · centimeters', widget: 'select', required: true, options: Array.from({ length: 91 }, (_, i) => String(120 + i)) },
+    { key: 'weightKg', label: 'Weight · kg', widget: 'select', options: Array.from({ length: 101 }, (_, i) => String(30 + i)) },
+    ...['bust', 'waist', 'hips', 'chest', 'inseam', 'neck'].map((key) => ({ key, label: `${key[0].toUpperCase()}${key.slice(1)} measurement · inches`, widget: 'select', options: Array.from({ length: 61 }, (_, i) => String(20 + i)) })),
+    { key: 'clothingSize', label: 'Dress / clothing size', widget: 'select', options: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', 'Other'] },
+    { key: 'shirtSize', label: 'Shirt size', widget: 'select', options: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', 'Other'] },
+    { key: 'pantSize', label: 'Pant size · waist inches', widget: 'select', options: Array.from({ length: 41 }, (_, i) => String(24 + i)) },
+    { key: 'shoeSize', label: 'Shoe size · UK', widget: 'select', options: Array.from({ length: 21 }, (_, i) => String(2 + i)) },
     { key: 'skinTone', label: 'Skin tone / complexion' },
     { key: 'eyeColor', label: 'Eye color' },
     { key: 'hair', label: 'Hair color, length, and texture' },
     { key: 'distinguishingFeatures', label: 'Distinguishing features', type: 'textarea', placeholder: 'Tattoos, piercings, freckles, scars, birthmarks, or facial hair' },
-    { key: 'interestedShootCategories', label: 'Interested shoot categories', type: 'textarea', required: true, placeholder: 'Editorial, commercial, e-commerce, runway, bridal, beauty, fitness, TVC, parts modeling…' },
-    { key: 'comfortBoundaries', label: 'Wardrobe and shoot comfort boundaries', type: 'textarea', placeholder: 'Your yes/no boundaries for swimwear, lingerie, sheer outfits, intimate scenes, and night shoots' },
-    { key: 'compensationPreferences', label: 'Work and compensation preferences', type: 'textarea', placeholder: 'Paid projects, brand collaborations / barter, selective TFP' },
-    { key: 'travelDocumentation', label: 'Travel and documentation', placeholder: 'Passport status, driver’s license, domestic / international travel availability' },
-    { key: 'portfolioLinks', label: 'Portfolio and social links', type: 'textarea', placeholder: 'Instagram, portfolio, and recent showreel links' },
+    { key: 'interestedShootCategories', label: 'Interested shoot categories', widget: 'checks', required: true, options: ['Editorial', 'Commercial', 'E-commerce', 'Runway', 'Bridal', 'Beauty', 'Fitness', 'TVC', 'Parts modeling', 'Other'] },
+    { key: 'comfortBoundaries', label: 'Wardrobe preferences', widget: 'checks', options: ['Casual', 'Formal', 'Ethnic', 'Swimwear', 'Lingerie', 'Sheer', 'Other'] },
+    { key: 'compensationPreferences', label: 'Work and compensation preferences', widget: 'checks', options: ['Paid projects', 'Brand collaborations', 'Barter', 'TFP'] },
+    { key: 'competitions', label: 'Competition preferences', widget: 'checks', options: ['Open to competitions', 'Pageants', 'Runway competitions', 'Not interested', 'Other'] },
+    { key: 'travelDocumentation', label: 'Travel availability', widget: 'checks', options: ['Local', 'Domestic', 'International', 'Passport available', 'Other'] },
+    { key: 'portfolioLinks', label: 'Portfolio and social links', widget: 'links' },
   ],
   photographer: [
     { key: 'yearsExperience', label: 'Years of experience' },
     { key: 'primaryRole', label: 'Primary role / designation', required: true, placeholder: 'Lead photographer, second shooter, fashion, product…' },
     { key: 'expertise', label: 'Core expertise and interested categories', type: 'textarea', required: true, placeholder: 'Fashion, commercial, e-commerce, jewelry, bridal, food, interiors, events…' },
     { key: 'pastClients', label: 'Notable work and past clients', type: 'textarea' },
-    { key: 'portfolioLinks', label: 'Portfolio and social links', type: 'textarea', required: true, placeholder: 'Website, Behance, Instagram, and category-specific lookbooks' },
+    { key: 'portfolioLinks', label: 'Portfolio and social links', widget: 'links', required: true },
     { key: 'cameraGear', label: 'Camera bodies and lenses', type: 'textarea', placeholder: 'Camera bodies, prime / zoom lenses' },
     { key: 'lightingEquipment', label: 'Lighting, studio, and tethering setup', type: 'textarea' },
     { key: 'postProduction', label: 'Post-production and retouching', type: 'textarea' },
     { key: 'turnaroundTime', label: 'Turnaround time', placeholder: 'Selects / proofs and final edited images' },
-    { key: 'ratesTerms', label: 'Rates and booking terms', type: 'textarea', placeholder: 'Half-day / full-day, per-look / per-image, advance and cancellation terms' },
+    { key: 'rateStructure', label: 'Rate structure', widget: 'select', options: ['Half-day', 'Full-day', 'Hourly', 'Project based', 'Custom quote'] },
     { key: 'travelDocumentation', label: 'Travel and documentation', placeholder: 'Passport, driver’s license, and travel availability' },
   ],
   cinematographer: [
@@ -61,7 +67,8 @@ const roleFields = {
     { key: 'shootingFormats', label: 'Shooting formats and specifications', type: 'textarea', placeholder: 'Log / RAW, vertical 9:16, high-speed slow motion…' },
     { key: 'postProduction', label: 'Editing and color grading', type: 'textarea' },
     { key: 'kitCrewFlexibility', label: 'Crew and kit flexibility', type: 'textarea', placeholder: 'Solo, own camera package, or with AC / gaffer team' },
-    { key: 'ratesTravel', label: 'Day rates and travel readiness', type: 'textarea', placeholder: 'Half-day / full-day, gear add-ons, passport and travel availability' },
+    { key: 'rateStructure', label: 'Rate structure', widget: 'select', options: ['Half-day', 'Full-day', 'Hourly', 'Project based', 'Custom quote'] },
+    { key: 'travelAvailability', label: 'Travel availability', widget: 'checks', options: ['Local', 'Domestic', 'International', 'Other'] },
   ],
   beautician: [
     { key: 'yearsExperience', label: 'Years of experience' },
@@ -82,14 +89,20 @@ const generalRoleFields = [
   { key: 'primaryRole', label: 'Primary role / designation', required: true },
   { key: 'expertise', label: 'Expertise and interested work categories', type: 'textarea', required: true },
   { key: 'credits', label: 'Notable work and clients', type: 'textarea' },
-  { key: 'portfolioLinks', label: 'Portfolio and social links', type: 'textarea', required: true },
+    { key: 'portfolioLinks', label: 'Portfolio and social links', widget: 'links', required: true },
+    { key: 'rateStructure', label: 'Rate structure', widget: 'select', options: ['Half-day', 'Full-day', 'Hourly', 'Project based', 'Custom quote'] },
   { key: 'travelAvailability', label: 'Travel availability' },
 ];
 
 const commonProfileKeys = ['stageName', 'age', 'genderPronouns', 'languages', 'representation', 'travelAvailability', 'bio'];
 
 function RegistrationField({ field }) {
+  const [linkRows, setLinkRows] = useState([{ type: '', url: '' }]);
+  const [otherSelected, setOtherSelected] = useState(false);
   const Control = field.type === 'textarea' ? 'textarea' : 'input';
+  if (field.widget === 'checks') return <fieldset className="talent-registration-field talent-registration-checks"><legend className="talent-registration-label">{field.label}{field.required && <span className="talent-registration-required"> *</span>}</legend><div className="talent-registration-check-grid">{field.options.map((option) => <label key={option}><input type="checkbox" name={`${field.key}Selection`} value={option} onChange={(event) => option === 'Other' && setOtherSelected(event.target.checked)} />{option}</label>)}</div>{otherSelected && <input className="talent-registration-other-input" name={`${field.key}Other`} placeholder="Please specify" />}</fieldset>;
+  if (field.widget === 'links') return <fieldset className="talent-registration-field talent-registration-links"><legend className="talent-registration-label">{field.label}{field.required && <span className="talent-registration-required"> *</span>}</legend>{linkRows.map((row, index) => <div className="talent-registration-link-row" key={index}><select aria-label={`Portfolio link type ${index + 1}`} value={row.type} onChange={(event) => setLinkRows((rows) => rows.map((item, i) => i === index ? { ...item, type: event.target.value } : item))} required={field.required && index === 0}><option value="">Choose platform</option>{['Instagram', 'LinkedIn', 'Website', 'Behance', 'YouTube', 'Vimeo', 'Other'].map((option) => <option key={option}>{option}</option>)}</select><input type="url" aria-label={`${row.type || 'Portfolio'} URL ${index + 1}`} placeholder="Paste link" value={row.url} onChange={(event) => setLinkRows((rows) => rows.map((item, i) => i === index ? { ...item, url: event.target.value } : item))} required={field.required && index === 0} /></div>)}<input type="hidden" name={field.key} value={JSON.stringify(linkRows.filter((row) => row.type && row.url))} /><button className="talent-registration-add-link" type="button" onClick={() => setLinkRows((rows) => [...rows, { type: '', url: '' }])}>Add one more link</button></fieldset>;
+  if (field.widget === 'select') return <label className="talent-registration-field"><span className="talent-registration-label">{field.label}{field.required && <span className="talent-registration-required"> *</span>}</span><select name={field.key} required={field.required}><option value="">Choose</option>{field.options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>;
   return <label className={`talent-registration-field ${field.wide ? 'talent-registration-wide' : ''}`}>
     <span className="talent-registration-label">{field.label}{field.required && <span className="talent-registration-required" aria-hidden="true"> *</span>}</span>
     <Control name={field.key} type={Control === 'input' ? (field.type || 'text') : undefined} required={field.required} min={field.min} max={field.max} maxLength={Control === 'input' && field.type === 'number' ? undefined : field.type === 'url' ? 2048 : 3000} rows={field.type === 'textarea' ? 3 : undefined} placeholder={field.placeholder} />
@@ -137,13 +150,14 @@ function roleKey(category) {
   if (normalized.includes('model')) return 'model';
   if (normalized.includes('photograph')) return 'photographer';
   if (normalized.includes('cinema') || normalized.includes('videograph')) return 'cinematographer';
-  if (normalized.includes('beaut') || normalized.includes('makeup') || normalized.includes('make-up')) return 'beautician';
+  if (normalized.includes('beaut') || normalized.includes('makeup') || normalized.includes('make-up') || normalized.includes('hmu')) return 'beautician';
   return 'general';
 }
 
 export default function TalentRegistration() {
   const { categories } = useAuth();
   const api = useApi();
+  const [serverCategories, setServerCategories] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('');
   const [countryCode, setCountryCode] = useState('+91');
   const [selectedCity, setSelectedCity] = useState('');
@@ -155,6 +169,8 @@ export default function TalentRegistration() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  useEffect(() => { let active = true; api('/api/public/content/talent-categories').then((items) => { if (active && Array.isArray(items) && items.length) setServerCategories(items.filter((item) => item !== 'Student')); }).catch(() => {}); return () => { active = false; }; }, [api]);
+  const availableCategories = serverCategories || categories;
   const selectedRoleKey = selectedCategory ? roleKey(selectedCategory) : '';
   const selectedRoleFields = useMemo(() => roleFields[selectedRoleKey] || generalRoleFields, [selectedRoleKey]);
   const needsDigitals = /model|actor|creator/i.test(selectedCategory);
@@ -177,6 +193,7 @@ export default function TalentRegistration() {
       const uploadedPhotos = needsDigitals ? await Promise.all(photoSlots.map(async ([key]) => [key, await uploadRegistrationPhoto(photos[key])])) : [];
       const photoUrls = Object.fromEntries(uploadedPhotos);
       const profile = Object.fromEntries([...commonProfileKeys.filter((key) => key !== 'languages'), ...selectedRoleFields.map((field) => field.key)].map((key) => [key, String(data.get(key) || '').trim()]));
+      selectedRoleFields.filter((field) => field.widget === 'checks').forEach((field) => { profile[field.key] = data.getAll(`${field.key}Selection`); const other = String(data.get(`${field.key}Other`) || '').trim(); if (other) profile[field.key].push(`Other: ${other}`); });
       profile.languages = languages.join(', ');
       profile.genderPronouns = genderChoice === 'self-describe' ? String(data.get('genderSelfDescription') || '').trim() : genderChoice;
       profile.representation = representationChoice === 'other' ? String(data.get('representationOther') || '').trim() : representationChoice;
@@ -230,13 +247,14 @@ export default function TalentRegistration() {
           <label className="talent-registration-field"><span className="talent-registration-label">Talent category <span className="talent-registration-required" aria-hidden="true">*</span></span>
             <select name="talentCategory" value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)} required>
               <option value="">Choose a category</option>
-              {categories.map((category) => <option value={category} key={category}>{category === 'Beautician' ? 'Makeup artist / Beautician' : category}</option>)}
+              {availableCategories.map((category) => <option value={category} key={category}>{/beautician|make.?up artist|^hmu$/i.test(category) ? 'HMU (Hair & Makeup Artist)' : category}</option>)}
+              {!availableCategories.some((category) => /stylist/i.test(category)) && <option value="Stylist">Stylist</option>}
             </select>
           </label>
         </section>
 
         {selectedCategory && <section className="talent-registration-form-section">
-          <h2>{selectedCategory === 'Beautician' ? 'Makeup artist profile' : `${selectedCategory} profile`}</h2>
+          <h2>{/beautician|make.?up artist|^hmu$/i.test(selectedCategory) ? 'HMU (Hair & Makeup Artist) profile' : `${selectedCategory} profile`}</h2>
           <div className="talent-registration-grid">
             {selectedRoleFields.map((field) => <RegistrationField field={field} key={field.key} />)}
             <RegistrationField field={{ key: 'bio', label: 'Professional introduction', type: 'textarea', wide: true, placeholder: 'Tell us about your experience and the work you’re looking for.' }} />

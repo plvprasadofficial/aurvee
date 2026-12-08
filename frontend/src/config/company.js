@@ -1,7 +1,7 @@
 // Update company contact details and external links here.
 export const COMPANY_NAME = 'AURVEE GROUP';
-export const COMPANY_EMAIL = 'hello@aurveegroup.com';
-export const COMPANY_PHONE = '+91 98765 43210';
+export const COMPANY_EMAIL = 'support@aurvee.com';
+export const COMPANY_PHONE = '+91 78158 20271';
 export const COMPANY_WHATSAPP = '+919876543210';
 export const COMPANY_ADDRESS = 'Studio & Production Offices — Mumbai / Hyderabad / Bengaluru';
 export const COMPANY_BUSINESS_HOURS = 'Monday – Saturday: 10:00 AM – 7:30 PM IST';

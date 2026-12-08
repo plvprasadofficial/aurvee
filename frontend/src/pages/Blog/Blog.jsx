@@ -1,33 +1,19 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight, RotateCw } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
 import './Blog.css';
 
 function BlogPostCard({ post }) {
-  const [isFlipped, setIsFlipped] = React.useState(false);
-  const [isHovered, setIsHovered] = React.useState(false);
-  const flipped = isFlipped || isHovered;
-  return <article className={`blog-post-card ${flipped ? 'blog-post-card-flipped' : ''}`} onPointerEnter={(event) => { if (event.pointerType === 'mouse') setIsHovered(true); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') setIsHovered(false); }}>
-    <div className="blog-post-inner">
-      <section className="blog-post-face blog-post-front" aria-hidden={flipped} inert={flipped}>
-        {post.image && <img src={post.image} alt="" className="blog-post-image" loading="lazy" />}
-        <div className="blog-post-copy">
-          {post.date && <span className="blog-post-date">{post.date}</span>}
-          <h2>{post.title}</h2>
-          <button type="button" className="blog-post-turn" aria-expanded={flipped} onClick={() => setIsFlipped(true)}>Read description <RotateCw size={15} /></button>
-        </div>
-      </section>
-      <section className="blog-post-face blog-post-back" aria-hidden={!flipped} inert={!flipped}>
-        <div className="blog-post-copy">
-          {post.date && <span className="blog-post-date">{post.date}</span>}
-          <h2>{post.title}</h2>
-          <p>{post.description}</p>
-          {post.link && <a href={post.link} target="_blank" rel="noopener noreferrer" className="blog-post-link">Read more <ArrowUpRight size={16} aria-hidden="true" /></a>}
-          <button type="button" className="blog-post-turn blog-post-return" aria-expanded={flipped} onClick={() => setIsFlipped(false)}><ArrowLeft size={15} /> Back to story</button>
-        </div>
-      </section>
+  return <Link to={`/blog/${encodeURIComponent(post.id)}`} className="blog-post-card" aria-label={`View blog: ${post.title}`}>
+    {post.image ? <img src={post.image} alt="" className="blog-post-image" loading="lazy" /> : <div className="blog-post-image blog-post-image-empty" aria-hidden="true" />}
+    <div className="blog-post-copy">
+      {post.date && <span className="blog-post-date">{post.date}</span>}
+      <h2>{post.title}</h2>
+      <p>{post.description || ''}</p>
+      <span className="blog-post-link">View blog <ArrowUpRight size={16} aria-hidden="true" /></span>
     </div>
-  </article>;
+  </Link>;
 }
 
 export default function Blog() {

@@ -75,23 +75,37 @@ export function ManifestoEditor({ manifesto, updateManifesto, onSaved }) {
 }
 
 export function BlogEditor({ posts, updatePosts, uploadFile, onSaved }) {
-  const empty = { id: '', title: '', description: '', image: '', link: '', date: '' };
+  const empty = { id: '', title: '', description: '', image: '', link: '', date: '', sections: [] };
   const [draft, setDraft] = useState(empty);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const change = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
-  const upload = async (event) => {
+  const upload = async (event, sectionId = '') => {
     const file = event.target.files?.[0];
     if (!file) return;
-    try { change('image', await uploadFile(file)); setError(''); }
+    try {
+      const image = await uploadFile(file);
+      if (sectionId) setDraft((current) => ({ ...current, sections: current.sections.map((section) => section.id === sectionId ? { ...section, image } : section) }));
+      else change('image', image);
+      setError('');
+    }
     catch (uploadError) { setError(uploadError.message); }
     event.target.value = '';
   };
+  const updateSection = (sectionId, patch) => setDraft((current) => ({ ...current, sections: current.sections.map((section) => section.id === sectionId ? { ...section, ...patch } : section) }));
+  const moveSection = (index, direction) => setDraft((current) => {
+    const next = [...current.sections];
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= next.length) return current;
+    [next[index], next[targetIndex]] = [next[targetIndex], next[index]];
+    return { ...current, sections: next };
+  });
+  const addSection = () => change('sections', [...draft.sections, { id: newId(), image: '', description: '' }]);
   const save = async (event) => {
     event.preventDefault();
     setBusy(true);
     try {
-      const post = { ...draft, id: draft.id || newId(), date: draft.date || new Date().toLocaleDateString('en', { year: 'numeric', month: 'long' }) };
+      const post = { ...draft, id: draft.id || newId() };
       const next = draft.id ? posts.map((item) => item.id === draft.id ? post : item) : [post, ...posts];
       await updatePosts(next);
       setDraft(empty); setError(''); onSaved();
@@ -103,19 +117,28 @@ export function BlogEditor({ posts, updatePosts, uploadFile, onSaved }) {
     catch (saveError) { setError(saveError.message); }
   };
   return <section className="account-panel account-form account-cms-panel">
-    <span className="eyebrow">PUBLIC WEBSITE · ADMIN & MANAGER</span><h2>Blog posts</h2><p>Share a story with a photo, description, and optional link.</p>
+    <span className="eyebrow">PUBLIC WEBSITE · ADMIN & MANAGER</span><h2>Blog posts</h2><p>Create a story with a hero image, introduction, and any number of image and text sections.</p>
     <form className="account-cms-section" onSubmit={save}>
       <div className="account-section-heading"><strong>{draft.id ? 'Edit post' : 'New post'}</strong>{draft.id && <button type="button" className="account-cms-delete" onClick={() => setDraft(empty)}>Cancel edit</button>}</div>
       <label className="account-field">Title<input required maxLength="180" value={draft.title} onChange={(event) => change('title', event.target.value)} /></label>
-      <label className="account-field">Description<textarea required rows="4" value={draft.description} onChange={(event) => change('description', event.target.value)} /></label>
-      <div className="account-form-grid"><label className="account-field">Photo<input type="file" accept="image/*" onChange={upload} /></label><label className="account-field">External link (optional)<input type="url" value={draft.link} onChange={(event) => change('link', event.target.value)} placeholder="https://" /></label></div>
-      {draft.image && <img className="division-editor-preview" src={draft.image} alt="Blog post preview" />}
+      <div className="account-form-grid"><label className="account-field">Hero image<input type="file" accept="image/*" onChange={upload} /></label><label className="account-field">External read-more link (optional)<input type="url" value={draft.link} onChange={(event) => change('link', event.target.value)} placeholder="https://" /></label></div>
+      {draft.image && <img className="division-editor-preview" src={draft.image} alt="Blog hero preview" />}
+      <label className="account-field">Main description<textarea rows="5" value={draft.description} onChange={(event) => change('description', event.target.value)} placeholder="Introduce the story before its sections." /></label>
+      <div className="account-cms-section-heading"><strong>Story sections ({draft.sections.length})</strong><span>Sections alternate image and text alignment on the blog page.</span></div>
+      {draft.sections.map((section, index) => <section className="account-cms-section blog-section-editor" key={section.id}>
+        <div className="account-section-heading"><strong>Section {index + 1}</strong><div className="account-cms-actions"><button type="button" disabled={index === 0} onClick={() => moveSection(index, -1)}>Move up</button><button type="button" disabled={index === draft.sections.length - 1} onClick={() => moveSection(index, 1)}>Move down</button><button type="button" className="account-cms-delete" onClick={() => change('sections', draft.sections.filter((item) => item.id !== section.id))}>Remove</button></div></div>
+        <label className="account-field">Section image (optional)<input type="file" accept="image/*" onChange={(event) => upload(event, section.id)} /></label>
+        {section.image && <img className="division-editor-preview" src={section.image} alt={`Section ${index + 1} preview`} />}
+        <label className="account-field">Section description (optional)<textarea rows="4" value={section.description || ''} onChange={(event) => updateSection(section.id, { description: event.target.value })} placeholder="Add text for this section, or leave blank for an image-only section." /></label>
+      </section>)}
+      <div className="account-form-grid"><label className="account-field">Display date (optional)<input value={draft.date} onChange={(event) => change('date', event.target.value)} placeholder="Month 2026" /></label></div>
+      <div className="account-cms-actions"><button type="button" onClick={addSection}>+ Add story section</button></div>
       {error && <p className="account-error" role="alert">{error}</p>}
       <button className="account-primary-button" type="submit" disabled={busy}>{busy ? 'Saving…' : draft.id ? 'Update post' : 'Publish post'} <ArrowUpRight size={16} /></button>
     </form>
     <div className="account-user-list">{posts.map((post) => <article className="account-user-row blog-editor-row" key={post.id}>
-      <div className="account-avatar">{post.image ? <img src={post.image} alt="" /> : <span>✦</span>}</div><div className="account-user-info"><strong>{post.title}</strong><span>{post.description.slice(0, 90)}{post.description.length > 90 ? '…' : ''}</span></div>
-      <div className="blog-editor-actions"><button type="button" className="blog-editor-edit" onClick={() => setDraft({ ...empty, ...post })}>Edit</button><button type="button" className="blog-editor-delete" onClick={() => remove(post.id)}>Delete</button></div>
+      <div className="account-avatar">{post.image ? <img src={post.image} alt="" /> : <span>✦</span>}</div><div className="account-user-info"><strong>{post.title}</strong><span>{(post.description || '').slice(0, 90)}{(post.description || '').length > 90 ? '…' : ''} · {(post.sections || []).length} sections</span></div>
+      <div className="blog-editor-actions"><button type="button" className="blog-editor-edit" onClick={() => setDraft({ ...empty, ...post, sections: Array.isArray(post.sections) ? post.sections : [] })}>Edit</button><button type="button" className="blog-editor-delete" onClick={() => remove(post.id)}>Delete</button></div>
     </article>)}</div>
   </section>;
 }

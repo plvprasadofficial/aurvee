@@ -20,12 +20,17 @@ export default function TalentProfile() {
   const mobile = String(privateProfile.phone || privateProfile.mobile || whatsapp).trim();
   const phoneHref = (value) => value.replace(/[^+\d]/g, '');
   const whatsappDigits = whatsapp.replace(/\D/g, '');
+  const formattedHeight = profile.height || (profile.heightFeet && profile.heightCm ? `${profile.heightFeet}'${profile.heightInches || 0}" / ${profile.heightCm} cm` : '');
+  let portfolioSummary = profile.portfolioLinks || profile.showreelLinks;
+  try { const links = JSON.parse(portfolioSummary); if (Array.isArray(links)) portfolioSummary = links.map((link) => `${link.type}: ${link.url}`).join(' · '); } catch { /* legacy free-text portfolio value */ }
   const facts = [
     ['Age', profile.age], ['Playing age', profile.playingAge], ['Gender / pronouns', profile.genderPronouns],
-    ['Height', profile.height], ['Weight', profile.weight], ['Measurements', profile.bodyMeasurements], ['Clothing / shoe size', profile.clothingShoeSize],
+    ['Height', formattedHeight], ['Weight', profile.weight || (profile.weightKg ? `${profile.weightKg} kg` : '')],
+    ['Bust', profile.bust], ['Waist', profile.waist], ['Hips', profile.hips], ['Chest', profile.chest], ['Inseam', profile.inseam], ['Neck', profile.neck],
+    ['Dress / clothing size', profile.clothingSize], ['Shirt size', profile.shirtSize], ['Pant size · waist inches', profile.pantSize], ['Shoe size · UK', profile.shoeSize],
     ['Skin tone', profile.skinTone], ['Eye color', profile.eyeColor], ['Hair', profile.hair], ['Based in', talent.location],
     ['Languages', profile.languages], ['Role', profile.primaryRole], ['Experience', profile.yearsExperience || profile.experience],
-    ['Expertise', profile.expertise || profile.interestedShootCategories], ['Portfolio / social links', profile.portfolioLinks || profile.showreelLinks],
+    ['Expertise', profile.expertise || profile.interestedShootCategories], ['Portfolio / social links', portfolioSummary],
     ['Camera gear', profile.cameraGear || profile.cameraSystems], ['Lighting', profile.lightingEquipment || profile.lightingCrew],
     ['Post-production', profile.postProduction], ['Selected clients / credits', profile.pastClients || profile.credits],
     ['Skin and hair expertise', profile.skinHairVersatility], ['Kit and hygiene', profile.kitHygiene],

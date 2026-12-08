@@ -35,6 +35,10 @@
 .landing-contact-float:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
 .landing-contact-float::after { position: absolute; inset: 4px; border: 1px solid rgb(255 255 255 / 55%); border-radius: inherit; content: ''; pointer-events: none; }
 .landing-contact-float svg { width: 19px; height: 19px; }
+.landing-contact-float-call { color: #fff; background: #1675d1; border-color: #fff; }
+.landing-contact-float-whatsapp { color: #fff; background: #25d366; border-color: #fff; }
+.landing-contact-float .whatsapp-brand-icon { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.landing-contact-float-call:disabled, .landing-contact-float-whatsapp:disabled { opacity: .58; }
 
 .shove-studio-float-button {
   position: relative;

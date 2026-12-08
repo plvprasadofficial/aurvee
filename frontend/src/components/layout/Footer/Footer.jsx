@@ -10,7 +10,11 @@ import './Footer.css';
 export default function Footer() {
   const { divisions, siteContent } = useAuth();
   const divisionLinks = divisions.map((division) => ({ label: division.name, path: divisionPath(division), external: Boolean(division.external) }));
-  const contactEmail = siteContent.contactEmail || companyDetails.email;
+  const supportEmail = siteContent.contactEmail || companyDetails.email;
+  const infoEmail = siteContent.infoEmail || '';
+  const helloEmail = siteContent.helloEmail || '';
+  const phone = siteContent.contactPhone || companyDetails.phone;
+  const companyName = siteContent.companyName || 'AURVEE GROUP';
   const currentYear = new Date().getFullYear();
 
   return (
@@ -52,12 +56,9 @@ export default function Footer() {
               visuals, storytelling, and talent together to build brands people remember.
             </p>
             <div className="footer-direct-contact">
-              <a href={`mailto:${contactEmail}`} className="footer-contact-link">
-                {contactEmail}
-              </a>
-              <a href={`tel:${companyDetails.phone.replace(/\s+/g, '')}`} className="footer-contact-link">
-                {companyDetails.phone}
-              </a>
+              {[infoEmail, supportEmail, helloEmail].filter(Boolean).map((email) => <a key={email} href={`mailto:${email}`} className="footer-contact-link">{email}</a>)}
+              <a href={`tel:${phone.replace(/\s+/g, '')}`} className="footer-contact-link">{phone}</a>
+              {siteContent.whatsappNumber && <a href={`https://wa.me/${siteContent.whatsappNumber.replace(/\D/g, '')}`} className="footer-contact-link">WhatsApp {siteContent.whatsappNumber}</a>}
             </div>
           </div>
 
@@ -99,7 +100,8 @@ export default function Footer() {
           {/* Locations & Social */}
           <div className="footer-col">
             <h4 className="footer-col-title">Presence & Social</h4>
-            <p className="footer-address">{companyDetails.address}</p>
+            <p className="footer-address">{[siteContent.studioAddress, siteContent.productionOfficeAddress].filter(Boolean).join(' · ') || companyDetails.address}</p>
+            {siteContent.businessHours && <p className="footer-address">{siteContent.businessHours}</p>}
             <div className="footer-social-links">
               <a href={siteContent.instagram || companyDetails.instagram} target="_blank" rel="noopener noreferrer" className="footer-social-item">
                 Instagram <ArrowUpRight size={14} />
@@ -117,7 +119,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <p className="copyright-text">
-            © {currentYear} AURVEE GROUP. All rights reserved.
+            © {currentYear} {companyName}. All rights reserved.
           </p>
           <p className="prototype-badge">Created by {PLV_INSTAGRAM_LINK ? <a href={PLV_INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer">PLV Prasad <ArrowUpRight size={12} /></a> : <span>PLV Prasad</span>}</p>
         </div>

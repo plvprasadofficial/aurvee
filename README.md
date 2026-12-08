@@ -1,3 +1,5 @@
+[hello@aurveegroup.com](mailto:hello@aurveegroup.com)[+91 98765 43210](tel:+919876543210)
+
 # AURVEE GROUP — complete project guide
 
 This repository contains the complete AURVEE website split into two independent applications:

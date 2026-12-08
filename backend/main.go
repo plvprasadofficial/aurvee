@@ -37,6 +37,7 @@ type User struct {
 	Location                 string         `json:"location"`
 	Image                    string         `json:"image"`
 	Gallery                  []string       `json:"gallery"`
+	ManagerPermissions       []string       `json:"managerPermissions"`
 	MustChangePassword       bool           `json:"mustChangePassword"`
 	Active                   bool           `json:"active"`
 	NotificationSent         bool           `json:"notificationSent,omitempty"`
@@ -118,14 +119,14 @@ func main() {
 	mux.Handle("POST /api/public/talent-registration/photo", http.HandlerFunc(registrationPhotoUploadHandler))
 	mux.HandleFunc("POST /api/public/requests", publicRequestHandler)
 	mux.HandleFunc("POST /api/public/talent-registration", talentRegistrationHandler)
-	mux.Handle("GET /api/admin/requests", requireRoles("admin", "manager")(http.HandlerFunc(requestsHandler)))
-	mux.Handle("PATCH /api/admin/requests/{id}", requireRoles("admin", "manager")(http.HandlerFunc(updateRequestHandler)))
-	mux.Handle("POST /api/uploads", requireRoles("admin", "manager", "talent")(http.HandlerFunc(uploadHandler)))
-	mux.Handle("GET /api/admin/users", requireRoles("admin", "manager")(http.HandlerFunc(usersHandler)))
-	mux.Handle("POST /api/admin/users", requireRoles("admin", "manager")(http.HandlerFunc(createUserHandler)))
+	mux.Handle("GET /api/admin/requests", requireTabs("requests")(http.HandlerFunc(requestsHandler)))
+	mux.Handle("PATCH /api/admin/requests/{id}", requireTabs("requests")(http.HandlerFunc(updateRequestHandler)))
+	mux.Handle("POST /api/uploads", requireRoles("admin", "manager", "talent")(requireManagerUploadPermission(http.HandlerFunc(uploadHandler))))
+	mux.Handle("GET /api/admin/users", requireTabs("talent", "applications")(http.HandlerFunc(usersHandler)))
+	mux.Handle("POST /api/admin/users", requireTabs("talent")(http.HandlerFunc(createUserHandler)))
 	mux.Handle("PATCH /api/admin/users/{id}", requireRoles("admin", "manager")(http.HandlerFunc(updateUserHandler)))
 	mux.Handle("DELETE /api/admin/users/{id}", requireRoles("admin", "manager")(http.HandlerFunc(deleteUserHandler)))
-	mux.Handle("PUT /api/admin/content/{key}", requireRoles("admin", "manager")(http.HandlerFunc(saveContentHandler)))
+	mux.Handle("PUT /api/admin/content/{key}", requireContentTab(http.HandlerFunc(saveContentHandler)))
 	mux.Handle("GET /uploads/", http.StripPrefix("/uploads/", http.FileServer(http.Dir(uploadDir))))
 	mux.Handle("GET /assets/talent-registrations/", http.StripPrefix("/assets/talent-registrations/", http.FileServer(http.Dir(registrationPhotoDir))))
 
@@ -146,6 +147,15 @@ func migrate(ctx context.Context) error {
 	}
 	for _, statement := range statements {
 		if _, err := db.ExecContext(ctx, statement); err != nil {
+			return err
+		}
+	}
+	var permissionColumnCount int
+	if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='manager_permissions'`).Scan(&permissionColumnCount); err != nil {
+		return err
+	}
+	if permissionColumnCount == 0 {
+		if _, err := db.ExecContext(ctx, `ALTER TABLE users ADD COLUMN manager_permissions JSON NULL`); err != nil {
 			return err
 		}
 	}
@@ -291,6 +301,112 @@ func requireRoles(roles ...string) func(http.Handler) http.Handler {
 	}
 }
 
+var managerPermissionIDs = []string{"talent", "applications", "site", "services", "portfolio", "divisions", "blog", "requests"}
+var validManagerPermission = func() map[string]bool {
+	result := map[string]bool{}
+	for _, permission := range managerPermissionIDs {
+		result[permission] = true
+	}
+	return result
+}()
+
+func validateManagerPermissions(permissions []string) bool {
+	seen := map[string]bool{}
+	for _, permission := range permissions {
+		if !validManagerPermission[permission] || seen[permission] {
+			return false
+		}
+		seen[permission] = true
+	}
+	return true
+}
+
+func managerHasAnyTab(ctx context.Context, userID int64, required ...string) (bool, error) {
+	var raw []byte
+	if err := db.QueryRowContext(ctx, `SELECT manager_permissions FROM users WHERE id=? AND role='manager'`, userID).Scan(&raw); err != nil {
+		return false, err
+	}
+	// NULL means this manager predates tab permissions; preserve their former access.
+	if raw == nil {
+		return true, nil
+	}
+	var permissions []string
+	if err := json.Unmarshal(raw, &permissions); err != nil {
+		return false, err
+	}
+	granted := map[string]bool{}
+	for _, permission := range permissions {
+		granted[permission] = true
+	}
+	for _, permission := range required {
+		if granted[permission] {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func requireTabs(tabs ...string) func(http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return requireRoles("admin", "manager")(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			claims := r.Context().Value(claimsKey).(*Claims)
+			if claims.Role == "admin" {
+				next.ServeHTTP(w, r)
+				return
+			}
+			allowed, err := managerHasAnyTab(r.Context(), claims.UserID, tabs...)
+			if err != nil {
+				writeError(w, 500, "Could not check manager permissions")
+				return
+			}
+			if !allowed {
+				writeError(w, 403, "This manager account does not have access to that section")
+				return
+			}
+			next.ServeHTTP(w, r)
+		}))
+	}
+}
+
+func requireManagerUploadPermission(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		claims := r.Context().Value(claimsKey).(*Claims)
+		if claims.Role == "manager" {
+			allowed, err := managerHasAnyTab(r.Context(), claims.UserID, "talent", "site", "services", "portfolio", "divisions", "blog")
+			if err != nil {
+				writeError(w, 500, "Could not check manager permissions")
+				return
+			}
+			if !allowed {
+				writeError(w, 403, "This manager account does not have access to uploads")
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func requireContentTab(next http.Handler) http.Handler {
+	return requireRoles("admin", "manager")(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		claims := r.Context().Value(claimsKey).(*Claims)
+		if claims.Role == "admin" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		permission := map[string]string{"site": "site", "manifesto": "site", "services": "services", "portfolio": "portfolio", "divisions": "divisions", "talent-categories": "talent", "blog": "blog"}[r.PathValue("key")]
+		allowed, err := managerHasAnyTab(r.Context(), claims.UserID, permission)
+		if err != nil {
+			writeError(w, 500, "Could not check manager permissions")
+			return
+		}
+		if permission == "" || !allowed {
+			writeError(w, 403, "This manager account does not have access to that section")
+			return
+		}
+		next.ServeHTTP(w, r)
+	}))
+}
+
 func meHandler(w http.ResponseWriter, r *http.Request) {
 	c := r.Context().Value(claimsKey).(*Claims)
 	u, err := getUser(r.Context(), c.UserID)
@@ -378,7 +494,28 @@ func changePasswordHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func usersHandler(w http.ResponseWriter, r *http.Request) {
-	rows, err := db.QueryContext(r.Context(), `SELECT id,name,email,role,public_profile,must_change_password,active FROM users ORDER BY created_at DESC`)
+	claims := r.Context().Value(claimsKey).(*Claims)
+	query := `SELECT id,name,email,role,public_profile,manager_permissions,must_change_password,active FROM users ORDER BY created_at DESC`
+	if claims.Role == "manager" {
+		canViewTalent, err := managerHasAnyTab(r.Context(), claims.UserID, "talent")
+		if err != nil {
+			writeError(w, 500, "Could not check manager permissions")
+			return
+		}
+		canViewApplications, err := managerHasAnyTab(r.Context(), claims.UserID, "applications")
+		if err != nil {
+			writeError(w, 500, "Could not check manager permissions")
+			return
+		}
+		query = `SELECT id,name,email,role,public_profile,manager_permissions,must_change_password,active FROM users WHERE role='talent'`
+		if canViewTalent && !canViewApplications {
+			query += ` AND active=TRUE`
+		} else if canViewApplications && !canViewTalent {
+			query += ` AND active=FALSE`
+		}
+		query += ` ORDER BY created_at DESC`
+	}
+	rows, err := db.QueryContext(r.Context(), query)
 	if err != nil {
 		writeError(w, 500, "Could not load users")
 		return
@@ -387,12 +524,13 @@ func usersHandler(w http.ResponseWriter, r *http.Request) {
 	out := []User{}
 	for rows.Next() {
 		var u User
-		var raw []byte
-		if err = rows.Scan(&u.ID, &u.Name, &u.Email, &u.Role, &raw, &u.MustChangePassword, &u.Active); err != nil {
+		var raw, permissions []byte
+		if err = rows.Scan(&u.ID, &u.Name, &u.Email, &u.Role, &raw, &permissions, &u.MustChangePassword, &u.Active); err != nil {
 			writeError(w, 500, "Could not read users")
 			return
 		}
 		decodeProfile(&u, raw)
+		decodeManagerPermissions(&u, permissions)
 		out = append(out, u)
 	}
 	writeJSON(w, 200, out)
@@ -400,21 +538,26 @@ func usersHandler(w http.ResponseWriter, r *http.Request) {
 func createUserHandler(w http.ResponseWriter, r *http.Request) {
 	c := r.Context().Value(claimsKey).(*Claims)
 	var in struct {
-		Name       string         `json:"name"`
-		Email      string         `json:"email"`
-		Password   string         `json:"password"`
-		Role       string         `json:"role"`
-		Profile    map[string]any `json:"profile"`
-		Categories []string       `json:"categories"`
-		Location   string         `json:"location"`
-		Image      string         `json:"image"`
-		Gallery    []string       `json:"gallery"`
+		Name               string         `json:"name"`
+		Email              string         `json:"email"`
+		Password           string         `json:"password"`
+		Role               string         `json:"role"`
+		Profile            map[string]any `json:"profile"`
+		Categories         []string       `json:"categories"`
+		Location           string         `json:"location"`
+		Image              string         `json:"image"`
+		Gallery            []string       `json:"gallery"`
+		ManagerPermissions []string       `json:"managerPermissions"`
 	}
 	if decodeJSON(w, r, &in) != nil {
 		return
 	}
 	if in.Role != "talent" && !(c.Role == "admin" && in.Role == "manager") {
 		writeError(w, 403, "Managers may create talent accounts only")
+		return
+	}
+	if in.Role == "manager" && (len(in.ManagerPermissions) == 0 || !validateManagerPermissions(in.ManagerPermissions)) {
+		writeError(w, 400, "Select valid dashboard sections for this manager")
 		return
 	}
 	if strings.TrimSpace(in.Name) == "" || !strings.Contains(in.Email, "@") || len(in.Password) < 8 {
@@ -435,7 +578,12 @@ func createUserHandler(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 500, "Could not secure password")
 		return
 	}
-	res, err := db.ExecContext(r.Context(), `INSERT INTO users(name,email,password_hash,role,must_change_password,public_profile) VALUES(?,?,?,?,TRUE,?)`, in.Name, strings.ToLower(in.Email), string(hash), in.Role, raw)
+	var permissionPayload any
+	if in.Role == "manager" {
+		permissionJSON, _ := json.Marshal(in.ManagerPermissions)
+		permissionPayload = permissionJSON
+	}
+	res, err := db.ExecContext(r.Context(), `INSERT INTO users(name,email,password_hash,role,must_change_password,public_profile,manager_permissions) VALUES(?,?,?,?,TRUE,?,?)`, in.Name, strings.ToLower(in.Email), string(hash), in.Role, raw, permissionPayload)
 	if err != nil {
 		writeError(w, 409, "Email is already in use")
 		return
@@ -463,6 +611,37 @@ func updateUserHandler(w http.ResponseWriter, r *http.Request) {
 	if c.Role == "manager" && target.Role != "talent" {
 		writeError(w, 403, "Managers can edit talent accounts only")
 		return
+	}
+	if c.Role == "manager" {
+		requiredTab := "talent"
+		if !target.Active {
+			requiredTab = "applications"
+		}
+		if _, changingActive := in["active"]; changingActive {
+			requiredTab = "applications"
+		}
+		allowed, permissionErr := managerHasAnyTab(r.Context(), c.UserID, requiredTab)
+		if permissionErr != nil || !allowed {
+			writeError(w, 403, "This manager account does not have access to that talent operation")
+			return
+		}
+	}
+	if _, includesPermissions := in["managerPermissions"]; includesPermissions {
+		if c.Role != "admin" || target.Role != "manager" {
+			writeError(w, 403, "Only administrators can set manager dashboard permissions")
+			return
+		}
+		values, ok := in["managerPermissions"].([]any)
+		if !ok {
+			writeError(w, 400, "Manager permissions must be a list of dashboard sections")
+			return
+		}
+		permissions := toStrings(values)
+		if len(permissions) != len(values) || !validateManagerPermissions(permissions) {
+			writeError(w, 400, "Manager permissions contain an invalid dashboard section")
+			return
+		}
+		target.ManagerPermissions = permissions
 	}
 	if _, ok := in["password"].(string); ok && c.Role == "admin" && target.Role != "manager" && target.Role != "talent" {
 		writeError(w, 403, "Admins can reset manager and talent passwords only")
@@ -523,10 +702,15 @@ func updateUserHandler(w http.ResponseWriter, r *http.Request) {
 		target.MustChangePassword = true
 	}
 	raw, _ := json.Marshal(map[string]any{"profile": target.Profile, "categories": target.Categories, "location": target.Location, "image": target.Image, "gallery": target.Gallery})
+	var permissionPayload any
+	if target.Role == "manager" {
+		permissionJSON, _ := json.Marshal(target.ManagerPermissions)
+		permissionPayload = permissionJSON
+	}
 	if hasPassword {
-		_, err = db.ExecContext(r.Context(), `UPDATE users SET name=?,email=?,role=?,public_profile=?,password_hash=?,must_change_password=TRUE,active=? WHERE id=?`, target.Name, target.Email, target.Role, raw, passwordHash, target.Active, id)
+		_, err = db.ExecContext(r.Context(), `UPDATE users SET name=?,email=?,role=?,public_profile=?,manager_permissions=?,password_hash=?,must_change_password=TRUE,active=? WHERE id=?`, target.Name, target.Email, target.Role, raw, permissionPayload, passwordHash, target.Active, id)
 	} else {
-		_, err = db.ExecContext(r.Context(), `UPDATE users SET name=?,email=?,role=?,public_profile=?,active=? WHERE id=?`, target.Name, target.Email, target.Role, raw, target.Active, id)
+		_, err = db.ExecContext(r.Context(), `UPDATE users SET name=?,email=?,role=?,public_profile=?,manager_permissions=?,active=? WHERE id=?`, target.Name, target.Email, target.Role, raw, permissionPayload, target.Active, id)
 	}
 	if err != nil {
 		if hasPassword {
@@ -561,14 +745,25 @@ func deleteUserHandler(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 400, "You cannot remove your own account")
 		return
 	}
-	var role string
-	if err = db.QueryRowContext(r.Context(), `SELECT role FROM users WHERE id=?`, id).Scan(&role); err != nil {
+	target, err := getUser(r.Context(), id)
+	if err != nil {
 		writeError(w, 404, "User not found")
 		return
 	}
-	if c.Role == "manager" && role != "talent" {
+	if c.Role == "manager" && target.Role != "talent" {
 		writeError(w, 403, "Managers can remove talent accounts only")
 		return
+	}
+	if c.Role == "manager" {
+		requiredTab := "talent"
+		if !target.Active {
+			requiredTab = "applications"
+		}
+		allowed, permissionErr := managerHasAnyTab(r.Context(), c.UserID, requiredTab)
+		if permissionErr != nil || !allowed {
+			writeError(w, 403, "This manager account does not have access to that talent operation")
+			return
+		}
 	}
 	_, err = db.ExecContext(r.Context(), `DELETE FROM users WHERE id=?`, id)
 	if err != nil {
@@ -579,10 +774,18 @@ func deleteUserHandler(w http.ResponseWriter, r *http.Request) {
 }
 func getUser(ctx context.Context, id int64) (User, error) {
 	var u User
-	var raw []byte
-	err := db.QueryRowContext(ctx, `SELECT id,name,email,role,public_profile,must_change_password,active FROM users WHERE id=?`, id).Scan(&u.ID, &u.Name, &u.Email, &u.Role, &raw, &u.MustChangePassword, &u.Active)
+	var raw, permissions []byte
+	err := db.QueryRowContext(ctx, `SELECT id,name,email,role,public_profile,manager_permissions,must_change_password,active FROM users WHERE id=?`, id).Scan(&u.ID, &u.Name, &u.Email, &u.Role, &raw, &permissions, &u.MustChangePassword, &u.Active)
 	decodeProfile(&u, raw)
+	decodeManagerPermissions(&u, permissions)
 	return u, err
+}
+
+func decodeManagerPermissions(u *User, raw []byte) {
+	if len(raw) == 0 {
+		return
+	}
+	_ = json.Unmarshal(raw, &u.ManagerPermissions)
 }
 func decodeProfile(u *User, raw []byte) {
 	var payload map[string]any
@@ -733,6 +936,7 @@ func publicTalentHandler(w http.ResponseWriter, r *http.Request) {
 		publicProfile := map[string]any{}
 		for _, key := range []string{
 			"bio", "age", "playingAge", "genderPronouns", "skinTone", "height", "weight", "bodyMeasurements", "clothingShoeSize", "eyeColor", "hair",
+			"heightFeet", "heightInches", "heightCm", "weightKg", "bust", "waist", "hips", "chest", "inseam", "neck", "clothingSize", "shirtSize", "pantSize", "shoeSize", "landingPageFeatured",
 			"experience", "yearsExperience", "languages", "workLocations", "travelAvailability", "primaryRole", "expertise", "interestedShootCategories", "portfolioLinks", "showreelLinks",
 			"cameraGear", "lightingEquipment", "postProduction", "credits", "pastClients", "cameraSystems", "movementAudioGear", "lightingCrew", "shootingFormats",
 			"skinHairVersatility", "kitHygiene", "touchUpSpeed", "digitalHeadshot", "digitalSideProfile", "digitalMidLength", "digitalFullBody",

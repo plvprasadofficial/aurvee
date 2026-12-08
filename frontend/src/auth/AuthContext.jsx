@@ -58,7 +58,7 @@ export function AuthProvider({ children }) {
       setDivisions(withCoreDivisions(divisionData));
       setManifesto(Array.isArray(manifestoData) ? manifestoData : []);
       setPublicTalent(Array.isArray(talentData) ? talentData : []);
-      setCategories((Array.isArray(categoryData) && categoryData.length ? categoryData : ['Model', 'Actor', 'Creator', 'Photographer', 'Cinematographer', 'Beautician']).filter((category) => category !== 'Student'));
+      setCategories((Array.isArray(categoryData) && categoryData.length ? categoryData : ['Model', 'Actor', 'Creator', 'Photographer', 'Cinematographer', 'HMU (Hair & Makeup Artist)', 'Stylist']).filter((category) => category !== 'Student'));
       setBlogPosts(Array.isArray(blogData) ? blogData : []);
       const failures = results.filter((result) => result.status === 'rejected');
       if (failures.length) setLoadError(`${failures.length} public content request(s) could not be loaded.`);
@@ -72,7 +72,8 @@ export function AuthProvider({ children }) {
     api('/api/auth/me', { token }).then(async (user) => {
       if (!active) return;
       setCurrentUser(user);
-      if (!user.mustChangePassword && (user.role === 'admin' || user.role === 'manager')) {
+      const managerCanViewTalent = user.role === 'manager' && (!Array.isArray(user.managerPermissions) || user.managerPermissions.some((permission) => permission === 'talent' || permission === 'applications'));
+      if (!user.mustChangePassword && (user.role === 'admin' || managerCanViewTalent)) {
         const roster = await api('/api/admin/users', { token });
         if (active) setUsers(roster);
       }
@@ -105,7 +106,7 @@ export function AuthProvider({ children }) {
   const updateServices = async (next) => { const saved = await saveContent('services', next); setServices(saved); };
   const updatePortfolio = async (next) => { const saved = await saveContent('portfolio', next); setPortfolio(saved); };
   const updateDivisions = async (next) => { const saved = await saveContent('divisions', next); setDivisions(withCoreDivisions(saved)); };
-  const updateCategories = async (next) => { const saved = await saveContent('talent-categories', next); setCategories(saved); };
+  const updateCategories = async (next) => { const saved = await saveContent('talent-categories', next); setCategories(saved); return saved; };
   const updateBlogPosts = async (next) => { const saved = await saveContent('blog', next); setBlogPosts(Array.isArray(saved) ? saved : []); };
   const updateManifesto = async (next) => { const saved = await saveContent('manifesto', next); setManifesto(saved); };
   const updateMyProfile = async (profile) => { const updated = await api('/api/auth/me', { token, method: 'PATCH', body: JSON.stringify(profile) }); setCurrentUser(updated); refreshPublicTalent().catch(() => {}); return updated; };

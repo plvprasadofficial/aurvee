@@ -19,6 +19,7 @@ const Portfolio = lazy(() => import('../pages/Portfolio/Portfolio'));
 const ProjectDetails = lazy(() => import('../pages/ProjectDetails/ProjectDetails'));
 const Contact = lazy(() => import('../pages/Contact/Contact'));
 const Blog = lazy(() => import('../pages/Blog/Blog'));
+const BlogPost = lazy(() => import('../pages/Blog/BlogPost'));
 const NotFound = lazy(() => import('../pages/NotFound/NotFound'));
 const Account = lazy(() => import('../pages/Account/Account'));
 const DivisionRoute = lazy(() => import('../pages/DivisionRoute'));
@@ -70,6 +71,7 @@ export default function AppRoutes() {
             <Route path="/portfolio/:id" element={<AnimatedPage><ProjectDetails /></AnimatedPage>} />
             <Route path="/contact" element={<AnimatedPage><Contact /></AnimatedPage>} />
             <Route path="/blog" element={<AnimatedPage><Blog /></AnimatedPage>} />
+            <Route path="/blog/:id" element={<AnimatedPage><BlogPost /></AnimatedPage>} />
             <Route path="/account" element={<AnimatedPage><Account /></AnimatedPage>} />
             <Route path="/:divisionSlug" element={<AnimatedPage><DivisionRoute /></AnimatedPage>} />
             <Route path="*" element={<AnimatedPage><NotFound /></AnimatedPage>} />

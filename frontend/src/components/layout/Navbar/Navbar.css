@@ -95,9 +95,16 @@
   display: none;
 }
 
-/* The home page hides the logo and desktop links; keep the remaining login
-   action in the right grid column instead of letting auto-placement center it. */
-.navbar-home .navbar-actions { grid-column: 3; justify-self: end; }
+/* Keep the landing page account action centered along the top edge. */
+.navbar-home .navbar-actions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  grid-column: 2;
+  justify-self: center;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
 
 /* Brand - Transparent logo with no background box */
 .navbar-brand {
@@ -173,6 +180,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  text-transform: uppercase;
 }
 
 .nav-link:hover,
@@ -318,7 +326,19 @@
     order: 3;
     margin-left: auto;
   }
-  .navbar-home .navbar-actions { grid-column: auto; }
+  .navbar-home .navbar-container { justify-content: center; }
+  .navbar-home .navbar-actions {
+    position: static;
+    display: contents;
+    grid-column: auto;
+    transform: none;
+  }
+  .navbar-home .mobile-menu-toggle {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+  }
   .navbar-home .navbar-container {
     padding-left: 1rem;
     padding-right: 1rem;
